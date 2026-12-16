@@ -1,4 +1,4 @@
-const CACHE_NAME = 'safaai-saathi-v14';
+const CACHE_NAME = 'safaai-saathi-v15';
 
 const PRECACHE_ASSETS = [
   './',
