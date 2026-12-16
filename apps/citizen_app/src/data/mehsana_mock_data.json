@@ -1114,6 +1114,23 @@
   ],
   "cleanlinessDrives": [
     {
+      "id": "DRV-EVENT-PLASTIC",
+      "badgeEn": "Sunday Shramdaan",
+      "badgeGu": "રવિવાર શ્રમદાન",
+      "titleEn": "Plastic-Free Modhera Road & Pilaji Ganj Market Drive",
+      "titleGu": "પ્લાસ્ટિક-મુક્ત મોઢેરા રોડ અને પીલાજી ગંજ બજાર અભિયાન",
+      "descEn": "Shopkeepers & citizens unite for cloth-bag distribution and curb waste elimination.",
+      "descGu": "વેપારીઓ અને નાગરિકો સાથે મળી કાપડની થેલી વિતરણ અને બજાર સ્વચ્છતા અભિયાન.",
+      "dateLabel": "This Sunday • 08:00 AM",
+      "wardIds": [
+        "W02",
+        "W03"
+      ],
+      "venue": "Pilaji Ganj Market Gate",
+      "pledgeCount": 194,
+      "isSeasonal": false
+    },
+    {
       "id": "DRV-EVENT-OCT2",
       "badgeEn": "2nd Oct Mega Drive",
       "badgeGu": "૨ ઓક્ટોબર મહાઅભિયાન",
@@ -1128,23 +1145,10 @@
         "W05"
       ],
       "venue": "Toranwali Chowk & Radhanpur Circle",
-      "pledgeCount": 428
-    },
-    {
-      "id": "DRV-EVENT-PLASTIC",
-      "badgeEn": "Sunday Shramdaan",
-      "badgeGu": "રવિવાર શ્રમદાન",
-      "titleEn": "Plastic-Free Modhera Road & Pilaji Ganj Market Drive",
-      "titleGu": "પ્લાસ્ટિક-મુક્ત મોઢેરા રોડ અને પીલાજી ગંજ બજાર અભિયાન",
-      "descEn": "Shopkeepers & citizens unite for cloth-bag distribution and curb waste elimination.",
-      "descGu": "વેપારીઓ અને નાગરિકો સાથે મળી કાપડની થેલી વિતરણ અને બજાર સ્વચ્છતા અભિયાન.",
-      "dateLabel": "This Sunday • 08:00 AM",
-      "wardIds": [
-        "W02",
-        "W03"
-      ],
-      "venue": "Pilaji Ganj Market Gate",
-      "pledgeCount": 194
+      "pledgeCount": 428,
+      "isSeasonal": true,
+      "startMonthDay": "09-25",
+      "endMonthDay": "10-03"
     }
   ],
   "notices": [

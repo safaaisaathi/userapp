@@ -291,4 +291,7 @@ export interface CleanlinessDrive {
   wardIds: string[];
   venue: string;
   pledgeCount: number;
+  isSeasonal?: boolean;
+  startMonthDay?: string;
+  endMonthDay?: string;
 }

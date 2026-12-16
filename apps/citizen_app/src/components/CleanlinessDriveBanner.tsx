@@ -1,17 +1,30 @@
-import React, { useState, useEffect } from 'react';
-import { Sparkles, Calendar, MapPin, Quote, HandHeart, Check, ChevronRight } from 'lucide-react';
+import React, { useState, useEffect, useMemo } from 'react';
+import { Sparkles, Calendar, MapPin, Quote, HandHeart, Check, ChevronRight, X } from 'lucide-react';
 import { Language } from '../core/localization';
 import { SEED_QUOTES, SEED_DRIVES } from '../core/seedData';
 import { StorageService } from '../services/storageService';
+import { CleanlinessDrive } from '../types';
 
 interface CleanlinessDriveBannerProps {
   lang: Language;
 }
 
+function isDriveActiveToday(drive: CleanlinessDrive): boolean {
+  if (!drive.isSeasonal || !drive.startMonthDay || !drive.endMonthDay) return true;
+  const now = new Date();
+  const mm = String(now.getMonth() + 1).padStart(2, '0');
+  const dd = String(now.getDate()).padStart(2, '0');
+  const todayMd = `${mm}-${dd}`;
+  return todayMd >= drive.startMonthDay && todayMd <= drive.endMonthDay;
+}
+
 export const CleanlinessDriveBanner: React.FC<CleanlinessDriveBannerProps> = ({ lang }) => {
   const [quoteIdx, setQuoteIdx] = useState(0);
   const [driveIdx, setDriveIdx] = useState(0);
+  const [dismissedDrive, setDismissedDrive] = useState(false);
   const [pledgedIds, setPledgedIds] = useState<string[]>(() => StorageService.getPledgedDriveIds());
+
+  const activeDrives = useMemo(() => SEED_DRIVES.filter(isDriveActiveToday), []);
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -21,7 +34,7 @@ export const CleanlinessDriveBanner: React.FC<CleanlinessDriveBannerProps> = ({ 
   }, []);
 
   const currentQuote = SEED_QUOTES[quoteIdx] || SEED_QUOTES[0];
-  const currentDrive = SEED_DRIVES[driveIdx] || SEED_DRIVES[0];
+  const currentDrive = activeDrives.length > 0 ? activeDrives[driveIdx % activeDrives.length] : null;
   const isPledged = currentDrive ? pledgedIds.includes(currentDrive.id) : false;
 
   const handleTogglePledge = () => {
@@ -53,8 +66,8 @@ export const CleanlinessDriveBanner: React.FC<CleanlinessDriveBannerProps> = ({ 
         </div>
       )}
 
-      {/* 2. Special Cleanliness Drive Banner */}
-      {currentDrive && (
+      {/* 2. Date-Aware & Dismissible Cleanliness Drive Announcement */}
+      {currentDrive && !dismissedDrive && (
         <div className="rounded-[24px] p-3.5 bg-gradient-to-r from-[#134E2B] via-[#1B7A3F] to-[#238B4B] text-white shadow-sm relative overflow-hidden flex flex-col gap-2">
           <div className="flex items-center justify-between gap-2">
             <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#F0873A] text-[#111A14] text-[10px] font-extrabold uppercase tracking-wider">
@@ -62,15 +75,25 @@ export const CleanlinessDriveBanner: React.FC<CleanlinessDriveBannerProps> = ({ 
               <span>{lang === 'gu' ? currentDrive.badgeGu : currentDrive.badgeEn}</span>
             </span>
 
-            {SEED_DRIVES.length > 1 && (
+            <div className="flex items-center gap-1.5">
+              {activeDrives.length > 1 && (
+                <button
+                  onClick={() => setDriveIdx(prev => (prev + 1) % activeDrives.length)}
+                  className="text-[10px] font-semibold text-white/90 hover:text-white flex items-center gap-0.5 bg-white/15 px-2 py-0.5 rounded-full"
+                >
+                  <span>{lang === 'gu' ? 'આગળની ડ્રાઇવ' : 'Next'}</span>
+                  <ChevronRight className="w-3 h-3" />
+                </button>
+              )}
               <button
-                onClick={() => setDriveIdx(prev => (prev + 1) % SEED_DRIVES.length)}
-                className="text-[10px] font-semibold text-white/90 hover:text-white flex items-center gap-0.5 bg-white/15 px-2 py-0.5 rounded-full"
+                onClick={() => setDismissedDrive(true)}
+                className="w-5 h-5 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center"
+                title="Hide drive announcement"
+                aria-label="Hide drive announcement"
               >
-                <span>{lang === 'gu' ? 'આગળની ડ્રાઇવ' : 'Next Drive'}</span>
-                <ChevronRight className="w-3 h-3" />
+                <X className="w-3 h-3" />
               </button>
-            )}
+            </div>
           </div>
 
           <div>
