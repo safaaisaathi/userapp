@@ -1,0 +1,1656 @@
+{
+  "metadata": {
+    "project": "Safaai Saathi (સ્વચ્છતા સાથી)",
+    "schemaVersion": "2.0.0-mehsana",
+    "city": "Mehsana",
+    "cityGu": "મહેસાણા",
+    "district": "Mehsana",
+    "state": "Gujarat",
+    "municipalBody": "Mehsana Nagarpalika",
+    "municipalBodyGu": "મહેસાણા નગરપાલિકા",
+    "center": {
+      "lat": 23.6,
+      "lng": 72.4
+    },
+    "pinCodes": [
+      "384001",
+      "384002"
+    ],
+    "rtoPrefix": "GJ-02",
+    "ticketPrefix": "MHS",
+    "helpline": "1800-233-1077",
+    "officePhone": "02762-222200",
+    "generatedAt": "2026-12-16T17:14:25.857680+05:30"
+  },
+  "wards": [
+    {
+      "id": "W01",
+      "num": 1,
+      "code": "MNP-W01",
+      "name": "Ward 1 - Radhanpur Road & Nagalpur",
+      "nameGu": "વોર્ડ ૧ - રાધનપુર રોડ અને નાગલપુર",
+      "type": "urban",
+      "pinCode": "384002",
+      "center": {
+        "lat": 23.6085,
+        "lng": 72.379
+      },
+      "radiusM": 1250,
+      "areaKm2": 2.4,
+      "households": 3850,
+      "population": 17200,
+      "routeId": "RT-MHS-01",
+      "inspectorId": "STF-INS-01",
+      "inspectorName": "Rameshbhai Chaudhri (Ward Inspector)",
+      "inspectorPhone": "+91 98252 34001",
+      "escalationTo": "STF-CO-01",
+      "escalationName": "Smt. Hetalben Patel (Chief Officer, MNP)",
+      "escalationPhone": "+91 98252 99001",
+      "talukaId": "MHS-TAL",
+      "polygon": [
+        [
+          23.6145,
+          72.371
+        ],
+        [
+          23.615,
+          72.3865
+        ],
+        [
+          23.603,
+          72.387
+        ],
+        [
+          23.6025,
+          72.3715
+        ]
+      ]
+    },
+    {
+      "id": "W02",
+      "num": 2,
+      "code": "MNP-W02",
+      "name": "Ward 2 - Modhera Road & ONGC Nagar",
+      "nameGu": "વોર્ડ ૨ - મોઢેરા રોડ અને ઓએનજીસી નગર",
+      "type": "urban",
+      "pinCode": "384002",
+      "center": {
+        "lat": 23.5915,
+        "lng": 72.3785
+      },
+      "radiusM": 1200,
+      "areaKm2": 2.1,
+      "households": 3420,
+      "population": 15400,
+      "routeId": "RT-MHS-01",
+      "inspectorId": "STF-INS-01",
+      "inspectorName": "Rameshbhai Chaudhri (Ward Inspector)",
+      "inspectorPhone": "+91 98252 34001",
+      "escalationTo": "STF-CO-01",
+      "escalationName": "Smt. Hetalben Patel (Chief Officer, MNP)",
+      "escalationPhone": "+91 98252 99001",
+      "talukaId": "MHS-TAL",
+      "polygon": [
+        [
+          23.598,
+          72.371
+        ],
+        [
+          23.5975,
+          72.386
+        ],
+        [
+          23.5855,
+          72.3865
+        ],
+        [
+          23.586,
+          72.371
+        ]
+      ]
+    },
+    {
+      "id": "W03",
+      "num": 3,
+      "code": "MNP-W03",
+      "name": "Ward 3 - Visnagar Link Road & Pilaji Ganj",
+      "nameGu": "વોર્ડ ૩ - વિસનગર લિંક રોડ અને પીલાજી ગંજ",
+      "type": "urban",
+      "pinCode": "384001",
+      "center": {
+        "lat": 23.6035,
+        "lng": 72.4025
+      },
+      "radiusM": 1150,
+      "areaKm2": 1.95,
+      "households": 4120,
+      "population": 18900,
+      "routeId": "RT-MHS-01",
+      "inspectorId": "STF-INS-02",
+      "inspectorName": "Kiranbhai Prajapati (Ward Inspector)",
+      "inspectorPhone": "+91 98252 34002",
+      "escalationTo": "STF-CO-01",
+      "escalationName": "Smt. Hetalben Patel (Chief Officer, MNP)",
+      "escalationPhone": "+91 98252 99001",
+      "talukaId": "MHS-TAL",
+      "polygon": [
+        [
+          23.6105,
+          72.3955
+        ],
+        [
+          23.61,
+          72.4105
+        ],
+        [
+          23.5975,
+          72.41
+        ],
+        [
+          23.598,
+          72.3955
+        ]
+      ]
+    },
+    {
+      "id": "W04",
+      "num": 4,
+      "code": "MNP-W04",
+      "name": "Ward 4 - T.B. Road & Brahmani Nagar",
+      "nameGu": "વોર્ડ ૪ - ટી.બી. રોડ અને બ્રાહ્મણી નગર",
+      "type": "urban",
+      "pinCode": "384002",
+      "center": {
+        "lat": 23.5945,
+        "lng": 72.3915
+      },
+      "radiusM": 1100,
+      "areaKm2": 1.8,
+      "households": 3180,
+      "population": 14100,
+      "routeId": "RT-MHS-01",
+      "inspectorId": "STF-INS-02",
+      "inspectorName": "Kiranbhai Prajapati (Ward Inspector)",
+      "inspectorPhone": "+91 98252 34002",
+      "escalationTo": "STF-CO-01",
+      "escalationName": "Smt. Hetalben Patel (Chief Officer, MNP)",
+      "escalationPhone": "+91 98252 99001",
+      "talukaId": "MHS-TAL",
+      "polygon": [
+        [
+          23.6005,
+          72.3865
+        ],
+        [
+          23.6,
+          72.3965
+        ],
+        [
+          23.5885,
+          72.3965
+        ],
+        [
+          23.589,
+          72.3865
+        ]
+      ]
+    },
+    {
+      "id": "W05",
+      "num": 5,
+      "code": "MNP-W05",
+      "name": "Ward 5 - Toranwali Chowk & Station Road",
+      "nameGu": "વોર્ડ ૫ - તોરણવાળી ચોક અને સ્ટેશન રોડ",
+      "type": "urban",
+      "pinCode": "384001",
+      "center": {
+        "lat": 23.601,
+        "lng": 72.391
+      },
+      "radiusM": 950,
+      "areaKm2": 1.4,
+      "households": 2950,
+      "population": 13200,
+      "routeId": "RT-MHS-02",
+      "inspectorId": "STF-INS-02",
+      "inspectorName": "Kiranbhai Prajapati (Ward Inspector)",
+      "inspectorPhone": "+91 98252 34002",
+      "escalationTo": "STF-CO-01",
+      "escalationName": "Smt. Hetalben Patel (Chief Officer, MNP)",
+      "escalationPhone": "+91 98252 99001",
+      "talukaId": "MHS-TAL",
+      "polygon": [
+        [
+          23.606,
+          72.3865
+        ],
+        [
+          23.6055,
+          72.3955
+        ],
+        [
+          23.599,
+          72.3955
+        ],
+        [
+          23.5995,
+          72.3865
+        ]
+      ]
+    },
+    {
+      "id": "W06",
+      "num": 6,
+      "code": "MNP-W06",
+      "name": "Ward 6 - Rajmahal Road & Civil Hospital",
+      "nameGu": "વોર્ડ ૬ - રાજમહેલ રોડ અને સિવિલ હોસ્પિટલ",
+      "type": "urban",
+      "pinCode": "384001",
+      "center": {
+        "lat": 23.595,
+        "lng": 72.4025
+      },
+      "radiusM": 1050,
+      "areaKm2": 1.65,
+      "households": 2740,
+      "population": 12450,
+      "routeId": "RT-MHS-02",
+      "inspectorId": "STF-INS-03",
+      "inspectorName": "Jigneshbhai Raval (Ward Inspector)",
+      "inspectorPhone": "+91 98252 34003",
+      "escalationTo": "STF-CO-01",
+      "escalationName": "Smt. Hetalben Patel (Chief Officer, MNP)",
+      "escalationPhone": "+91 98252 99001",
+      "talukaId": "MHS-TAL",
+      "polygon": [
+        [
+          23.5995,
+          72.3965
+        ],
+        [
+          23.5995,
+          72.4095
+        ],
+        [
+          23.5905,
+          72.4095
+        ],
+        [
+          23.5905,
+          72.3965
+        ]
+      ]
+    },
+    {
+      "id": "W07",
+      "num": 7,
+      "code": "MNP-W07",
+      "name": "Ward 7 - Dediyasan GIDC & Bypass Zone",
+      "nameGu": "વોર્ડ ૭ - દેદિયાસણ GIDC અને બાયપાસ ઝોન",
+      "type": "rural",
+      "pinCode": "384002",
+      "center": {
+        "lat": 23.5805,
+        "lng": 72.382
+      },
+      "radiusM": 1450,
+      "areaKm2": 3.1,
+      "households": 2290,
+      "population": 10500,
+      "routeId": "RT-MHS-02",
+      "inspectorId": "STF-INS-03",
+      "inspectorName": "Jigneshbhai Raval (Ward Inspector)",
+      "inspectorPhone": "+91 98252 34003",
+      "escalationTo": "STF-TDO-01",
+      "escalationName": "Shri B. R. Thakor (TDO Mehsana)",
+      "escalationPhone": "+91 98252 88002",
+      "talukaId": "MHS-TAL",
+      "polygon": [
+        [
+          23.586,
+          72.374
+        ],
+        [
+          23.586,
+          72.391
+        ],
+        [
+          23.5745,
+          72.391
+        ],
+        [
+          23.5745,
+          72.374
+        ]
+      ]
+    },
+    {
+      "id": "W08",
+      "num": 8,
+      "code": "MNP-W08",
+      "name": "Ward 8 - Palavasana & Dudhsagar Dairy Belt",
+      "nameGu": "વોર્ડ ૮ - પાલાવાસણા અને દૂધસાગર ડેરી વિસ્તાર",
+      "type": "rural",
+      "pinCode": "384002",
+      "center": {
+        "lat": 23.5845,
+        "lng": 72.404
+      },
+      "radiusM": 1400,
+      "areaKm2": 2.9,
+      "households": 2610,
+      "population": 11900,
+      "routeId": "RT-MHS-02",
+      "inspectorId": "STF-INS-03",
+      "inspectorName": "Jigneshbhai Raval (Ward Inspector)",
+      "inspectorPhone": "+91 98252 34003",
+      "escalationTo": "STF-TDO-01",
+      "escalationName": "Shri B. R. Thakor (TDO Mehsana)",
+      "escalationPhone": "+91 98252 88002",
+      "talukaId": "MHS-TAL",
+      "polygon": [
+        [
+          23.5905,
+          72.3955
+        ],
+        [
+          23.5905,
+          72.4135
+        ],
+        [
+          23.5785,
+          72.4135
+        ],
+        [
+          23.5785,
+          72.3955
+        ]
+      ]
+    }
+  ],
+  "staff": [
+    {
+      "id": "STF-INS-01",
+      "authUid": "uid_mhs_insp_01",
+      "name": "Rameshbhai Chaudhri",
+      "role": "inspector",
+      "wardIds": [
+        "W01",
+        "W02"
+      ],
+      "talukaId": "MHS-TAL",
+      "phone": "+91 98252 34001"
+    },
+    {
+      "id": "STF-INS-02",
+      "authUid": "uid_mhs_insp_02",
+      "name": "Kiranbhai Prajapati",
+      "role": "inspector",
+      "wardIds": [
+        "W03",
+        "W04",
+        "W05"
+      ],
+      "talukaId": "MHS-TAL",
+      "phone": "+91 98252 34002"
+    },
+    {
+      "id": "STF-INS-03",
+      "authUid": "uid_mhs_insp_03",
+      "name": "Jigneshbhai Raval",
+      "role": "inspector",
+      "wardIds": [
+        "W06",
+        "W07",
+        "W08"
+      ],
+      "talukaId": "MHS-TAL",
+      "phone": "+91 98252 34003"
+    },
+    {
+      "id": "STF-CO-01",
+      "authUid": "uid_mhs_co_01",
+      "name": "Smt. Hetalben Patel (Chief Officer, Mehsana Nagarpalika)",
+      "role": "chief_officer",
+      "wardIds": [
+        "W01",
+        "W02",
+        "W03",
+        "W04",
+        "W05",
+        "W06"
+      ],
+      "talukaId": "MHS-TAL",
+      "phone": "+91 98252 99001"
+    },
+    {
+      "id": "STF-TDO-01",
+      "authUid": "uid_mhs_tdo_01",
+      "name": "Shri B. R. Thakor (TDO Mehsana)",
+      "role": "tdo",
+      "wardIds": [
+        "W07",
+        "W08"
+      ],
+      "talukaId": "MHS-TAL",
+      "phone": "+91 98252 88002"
+    },
+    {
+      "id": "STF-DDO-01",
+      "authUid": "uid_mhs_ddo_01",
+      "name": "Shri M. S. Chauhan, IAS (DDO Mehsana District)",
+      "role": "ddo",
+      "wardIds": [],
+      "talukaId": "mehsana_district",
+      "phone": "02762-222200"
+    }
+  ],
+  "drivers": [
+    {
+      "id": "DRV-MHS-01",
+      "name": "Maheshbhai R. Patel",
+      "phone": "+91 98254 10001",
+      "pin": "2401",
+      "licenseNo": "GJ02-20190041822",
+      "assignedVanId": "VAN-01",
+      "assignedRouteId": "RT-MHS-01",
+      "shiftStatus": "on_shift",
+      "shiftStart": "07:00",
+      "rating": 4.7,
+      "tripsCompleted30d": 29
+    },
+    {
+      "id": "DRV-MHS-02",
+      "name": "Sureshbhai K. Thakor",
+      "phone": "+91 98254 10002",
+      "pin": "2402",
+      "licenseNo": "GJ02-20200077214",
+      "assignedVanId": "VAN-02",
+      "assignedRouteId": "RT-MHS-02",
+      "shiftStatus": "on_shift",
+      "shiftStart": "07:30",
+      "rating": 4.5,
+      "tripsCompleted30d": 28
+    },
+    {
+      "id": "DRV-MHS-03",
+      "name": "Bhaveshbhai N. Rabari",
+      "phone": "+91 98254 10003",
+      "pin": "2403",
+      "licenseNo": "GJ02-20180019340",
+      "assignedVanId": "VAN-BULK-01",
+      "assignedRouteId": "RT-MHS-BULK",
+      "shiftStatus": "on_shift",
+      "shiftStart": "08:00",
+      "rating": 4.9,
+      "tripsCompleted30d": 42
+    }
+  ],
+  "vans": [
+    {
+      "id": "VAN-01",
+      "plateNo": "GJ-02-GV-2401",
+      "vanType": "household_tipper",
+      "capacityKg": 1500,
+      "currentLoadKg": 680,
+      "routeId": "RT-MHS-01",
+      "driverId": "DRV-MHS-01",
+      "driverName": "Maheshbhai R. Patel",
+      "driverPhone": "+91 98254 10001",
+      "status": "on_shift",
+      "batteryPct": 86,
+      "currentTripId": "TRIP-MHS-20261216-01",
+      "lastLocation": {
+        "lat": 23.5985,
+        "lng": 72.3965,
+        "speedKmph": 18,
+        "updatedAt": "2026-12-16T09:15:00+05:30"
+      }
+    },
+    {
+      "id": "VAN-02",
+      "plateNo": "GJ-02-GV-2402",
+      "vanType": "household_tipper",
+      "capacityKg": 1500,
+      "currentLoadKg": 820,
+      "routeId": "RT-MHS-02",
+      "driverId": "DRV-MHS-02",
+      "driverName": "Sureshbhai K. Thakor",
+      "driverPhone": "+91 98254 10002",
+      "status": "on_shift",
+      "batteryPct": 79,
+      "currentTripId": "TRIP-MHS-20261216-02",
+      "lastLocation": {
+        "lat": 23.595,
+        "lng": 72.4025,
+        "speedKmph": 16,
+        "updatedAt": "2026-12-16T09:14:00+05:30"
+      }
+    },
+    {
+      "id": "VAN-BULK-01",
+      "plateNo": "GJ-02-BW-2403",
+      "vanType": "bulk_waste_dumper",
+      "capacityKg": 4000,
+      "currentLoadKg": 1200,
+      "routeId": "RT-MHS-BULK",
+      "driverId": "DRV-MHS-03",
+      "driverName": "Bhaveshbhai N. Rabari",
+      "driverPhone": "+91 98254 10003",
+      "status": "on_shift",
+      "batteryPct": 91,
+      "currentTripId": "TRIP-MHS-20261216-BLK",
+      "lastLocation": {
+        "lat": 23.6,
+        "lng": 72.4,
+        "speedKmph": 22,
+        "updatedAt": "2026-12-16T09:12:00+05:30"
+      }
+    }
+  ],
+  "routes": [
+    {
+      "id": "RT-MHS-01",
+      "name": "Mehsana West & Central Ring (Radhanpur Rd -> Modhera Rd -> T.B. Rd -> Visnagar Link)",
+      "wardIds": [
+        "W01",
+        "W02",
+        "W04",
+        "W03"
+      ],
+      "scheduledStartTime": "07:00",
+      "vanId": "VAN-01",
+      "vanPlate": "GJ-02-GV-2401",
+      "driverId": "DRV-MHS-01",
+      "totalDistanceKm": 11.4,
+      "estimatedDuration": "1 h 45 min",
+      "waypoints": [
+        {
+          "lat": 23.6085,
+          "lng": 72.379,
+          "label": "Nagalpur Cross Rd (W01)"
+        },
+        {
+          "lat": 23.6042,
+          "lng": 72.3778,
+          "label": "Radhanpur Highway Circle"
+        },
+        {
+          "lat": 23.5978,
+          "lng": 72.3775,
+          "label": "Modhera Cross Road"
+        },
+        {
+          "lat": 23.5915,
+          "lng": 72.3785,
+          "label": "ONGC Nagar Gate (W02)"
+        },
+        {
+          "lat": 23.5928,
+          "lng": 72.3858,
+          "label": "Brahmani Nagar Corner"
+        },
+        {
+          "lat": 23.5945,
+          "lng": 72.3915,
+          "label": "T.B. Hospital Road (W04)"
+        },
+        {
+          "lat": 23.5985,
+          "lng": 72.3965,
+          "label": "Pilaji Ganj Market"
+        },
+        {
+          "lat": 23.6035,
+          "lng": 72.4025,
+          "label": "Visnagar Link Road (W03)"
+        },
+        {
+          "lat": 23.6062,
+          "lng": 72.391,
+          "label": "Station North Flyover"
+        }
+      ]
+    },
+    {
+      "id": "RT-MHS-02",
+      "name": "Mehsana Heritage & Industrial Corridor (Toranwali -> Rajmahal -> Palavasana -> Dediyasan)",
+      "wardIds": [
+        "W05",
+        "W06",
+        "W08",
+        "W07"
+      ],
+      "scheduledStartTime": "07:30",
+      "vanId": "VAN-02",
+      "vanPlate": "GJ-02-GV-2402",
+      "driverId": "DRV-MHS-02",
+      "totalDistanceKm": 13.8,
+      "estimatedDuration": "2 h 05 min",
+      "waypoints": [
+        {
+          "lat": 23.601,
+          "lng": 72.391,
+          "label": "Toranwali Chowk (W05)"
+        },
+        {
+          "lat": 23.595,
+          "lng": 72.4025,
+          "label": "Rajmahal Civil Hospital (W06)"
+        },
+        {
+          "lat": 23.5845,
+          "lng": 72.404,
+          "label": "Dudhsagar Dairy / Palavasana (W08)"
+        },
+        {
+          "lat": 23.5805,
+          "lng": 72.382,
+          "label": "Dediyasan GIDC (W07)"
+        }
+      ]
+    },
+    {
+      "id": "RT-MHS-BULK",
+      "name": "On-Demand Bulk & Event Waste Dispatch Fleet",
+      "wardIds": [
+        "W01",
+        "W02",
+        "W03",
+        "W04",
+        "W05",
+        "W06",
+        "W07",
+        "W08"
+      ],
+      "scheduledStartTime": "08:00",
+      "vanId": "VAN-BULK-01",
+      "vanPlate": "GJ-02-BW-2403",
+      "driverId": "DRV-MHS-03",
+      "totalDistanceKm": 18.0,
+      "estimatedDuration": "On-Demand",
+      "waypoints": [
+        {
+          "lat": 23.6,
+          "lng": 72.4,
+          "label": "Mehsana Nagarpalika Yard"
+        },
+        {
+          "lat": 23.5915,
+          "lng": 72.3785,
+          "label": "Modhera Road Zone"
+        },
+        {
+          "lat": 23.6085,
+          "lng": 72.379,
+          "label": "Radhanpur Road Zone"
+        }
+      ]
+    }
+  ],
+  "residentProfiles": [
+    {
+      "residentId": "RES-MHS-0001",
+      "deviceId": "DEV-DEMO-0007",
+      "name": "Tejashriben Patel",
+      "phone": "9825043241",
+      "phoneMasked": "98XXXXXX41",
+      "wardId": "W03",
+      "wardName": "Ward 3 - Visnagar Link Road & Pilaji Ganj",
+      "address": "14, Shantiniketan Society, Visnagar Link Road, Mehsana 384001",
+      "pinCode": "384001",
+      "location": {
+        "lat": 23.6035,
+        "lng": 72.4025
+      },
+      "vanId": "VAN-01",
+      "routeId": "RT-MHS-01"
+    },
+    {
+      "residentId": "RES-MHS-0002",
+      "deviceId": "DEV-MHS-1012",
+      "name": "Harshadbhai Barot",
+      "phone": "9879011223",
+      "phoneMasked": "98XXXXXX23",
+      "wardId": "W01",
+      "wardName": "Ward 1 - Radhanpur Road & Nagalpur",
+      "address": "B-22, Gokuldham Residency, Radhanpur Road, Nagalpur, Mehsana 384002",
+      "pinCode": "384002",
+      "location": {
+        "lat": 23.6085,
+        "lng": 72.379
+      },
+      "vanId": "VAN-01",
+      "routeId": "RT-MHS-01"
+    },
+    {
+      "residentId": "RES-MHS-0003",
+      "deviceId": "DEV-MHS-1044",
+      "name": "Nehaben Desai",
+      "phone": "9909922334",
+      "phoneMasked": "99XXXXXX34",
+      "wardId": "W02",
+      "wardName": "Ward 2 - Modhera Road & ONGC Nagar",
+      "address": "Qtr 48, ONGC Nagar Township, Modhera Road, Mehsana 384002",
+      "pinCode": "384002",
+      "location": {
+        "lat": 23.5915,
+        "lng": 72.3785
+      },
+      "vanId": "VAN-01",
+      "routeId": "RT-MHS-01"
+    },
+    {
+      "residentId": "RES-MHS-0004",
+      "deviceId": "DEV-MHS-1089",
+      "name": "Pratikbhai Modh",
+      "phone": "9725033445",
+      "phoneMasked": "97XXXXXX45",
+      "wardId": "W04",
+      "wardName": "Ward 4 - T.B. Road & Brahmani Nagar",
+      "address": "7, Brahmani Nagar Society, Near T.B. Hospital Road, Mehsana 384002",
+      "pinCode": "384002",
+      "location": {
+        "lat": 23.5945,
+        "lng": 72.3915
+      },
+      "vanId": "VAN-01",
+      "routeId": "RT-MHS-01"
+    }
+  ],
+  "complaints": [
+    {
+      "id": "CMP-MHS-0001",
+      "ticketId": "MHS-20261216-0001",
+      "deviceId": "DEV-DEMO-0007",
+      "reportedBy": "citizen",
+      "category": "garbage_dump",
+      "photoUrl": "complaints/CMP-0001/photo.jpg",
+      "phone": "9825043241",
+      "location": {
+        "lat": 23.6041,
+        "lng": 72.4018
+      },
+      "wardId": "W03",
+      "address": "Near Pilaji Ganj Main Gate, Visnagar Link Road, Mehsana 384001",
+      "createdAt": "2026-12-16T08:20:00+05:30",
+      "status": "received",
+      "assignedTo": "STF-INS-02",
+      "assignedName": "Kiranbhai Prajapati (Ward Inspector)",
+      "assignedPhone": "+91 98252 34002",
+      "escalationLevel": 0,
+      "note": "Overflowing plastic & vegetable market dump beside Pilaji Ganj corner.",
+      "syncStatus": "synced"
+    },
+    {
+      "id": "CMP-MHS-0002",
+      "ticketId": "MHS-20261215-0002",
+      "deviceId": "DEV-DEMO-0007",
+      "reportedBy": "citizen",
+      "category": "open_gutter",
+      "photoUrl": "complaints/CMP-0017/photo.jpg",
+      "phone": "9825043241",
+      "location": {
+        "lat": 23.5948,
+        "lng": 72.3908
+      },
+      "wardId": "W04",
+      "address": "Opposite Brahmani Mata Temple, T.B. Road, Mehsana 384002",
+      "createdAt": "2026-12-15T09:30:00+05:30",
+      "status": "pending_verification",
+      "assignedTo": "STF-INS-02",
+      "assignedName": "Kiranbhai Prajapati (Ward Inspector)",
+      "assignedPhone": "+91 98252 34002",
+      "assignedAt": "2026-12-15T10:00:00+05:30",
+      "escalationLevel": 0,
+      "resolvedPhotoUrl": "complaints/CMP-0017/resolved.jpg",
+      "resolvedAt": "2026-12-16T08:05:00+05:30",
+      "adminResolvedPhotoUrl": "complaints/CMP-0017/resolved.jpg",
+      "adminResolvedAt": "2026-12-16T08:05:00+05:30",
+      "adminResolvedNote": "Open drain desilted, cover slab replaced and bleaching powder applied.",
+      "workerName": "Mehsana Drainage Squad #04",
+      "autoResolveDeadline": "2026-12-17T08:05:00+05:30",
+      "note": "Open storm gutter overflowing near T.B. Road crossing.",
+      "syncStatus": "synced"
+    },
+    {
+      "id": "CMP-MHS-0003",
+      "ticketId": "MHS-20261215-0003",
+      "deviceId": "DEV-MHS-1012",
+      "reportedBy": "driver",
+      "driverId": "DRV-MHS-01",
+      "category": "construction_debris",
+      "photoUrl": "complaints/CMP-0009/photo.jpg",
+      "phone": "9825410001",
+      "location": {
+        "lat": 23.6092,
+        "lng": 72.3782
+      },
+      "wardId": "W01",
+      "address": "Nagalpur College Circle, Radhanpur Road, Mehsana 384002",
+      "createdAt": "2026-12-15T11:15:00+05:30",
+      "status": "assigned",
+      "assignedTo": "STF-INS-01",
+      "assignedName": "Rameshbhai Chaudhri (Ward Inspector)",
+      "assignedPhone": "+91 98252 34001",
+      "assignedAt": "2026-12-15T11:45:00+05:30",
+      "escalationLevel": 0,
+      "note": "Driver reported uncollected demolition rubble blocking morning tipper lane.",
+      "syncStatus": "synced"
+    },
+    {
+      "id": "CMP-MHS-0004",
+      "ticketId": "MHS-20261212-0004",
+      "deviceId": "DEV-MHS-1044",
+      "reportedBy": "citizen",
+      "category": "garbage_dump",
+      "photoUrl": "complaints/CMP-0018/photo.jpg",
+      "phone": "9909922334",
+      "location": {
+        "lat": 23.5912,
+        "lng": 72.3779
+      },
+      "wardId": "W02",
+      "address": "Near ONGC Nagar Bus Stand, Modhera Road, Mehsana 384002",
+      "createdAt": "2026-12-12T10:10:00+05:30",
+      "status": "resolved",
+      "assignedTo": "STF-INS-01",
+      "assignedName": "Rameshbhai Chaudhri (Ward Inspector)",
+      "assignedPhone": "+91 98252 34001",
+      "assignedAt": "2026-12-12T10:40:00+05:30",
+      "escalationLevel": 0,
+      "resolvedPhotoUrl": "complaints/CMP-0018/resolved.jpg",
+      "resolvedAt": "2026-12-12T16:20:00+05:30",
+      "citizenVerifiedStatus": "confirmed",
+      "citizenVerifiedAt": "2026-12-12T18:00:00+05:30",
+      "note": "Spot swept clean and secondary bin sanitized.",
+      "syncStatus": "synced"
+    },
+    {
+      "id": "CMP-MHS-0005",
+      "ticketId": "MHS-20261211-0005",
+      "deviceId": "DEV-DEMO-0007",
+      "reportedBy": "citizen",
+      "category": "missed_collection",
+      "photoUrl": "complaints/CMP-0012/photo.jpg",
+      "phone": "9825043241",
+      "location": {
+        "lat": 23.6008,
+        "lng": 72.3905
+      },
+      "wardId": "W05",
+      "address": "Toranwali Chowk Inner Lane, Mehsana 384001",
+      "createdAt": "2026-12-11T09:25:00+05:30",
+      "status": "reopened",
+      "assignedTo": "STF-INS-02",
+      "assignedName": "Kiranbhai Prajapati (Ward Inspector)",
+      "assignedPhone": "+91 98252 34002",
+      "escalationLevel": 1,
+      "resolvedPhotoUrl": "complaints/CMP-0012/resolved.jpg",
+      "resolvedAt": "2026-12-12T14:00:00+05:30",
+      "citizenVerifiedStatus": "rejected",
+      "citizenRejectReason": "Lane corner still had scattered dry waste after initial sweep.",
+      "reopenedAt": "2026-12-12T16:30:00+05:30",
+      "reopenReason": "Lane corner still had scattered dry waste.",
+      "note": "Requires mini-tipper entry into narrow market lane.",
+      "syncStatus": "synced"
+    }
+  ],
+  "postPickupVerifications": [
+    {
+      "id": "2026-12-15_W03_0007",
+      "wardId": "W03",
+      "vanId": "VAN-01",
+      "driverId": "DRV-MHS-01",
+      "date": "2026-12-15",
+      "deviceId": "DEV-DEMO-0007",
+      "hadGarbage": true,
+      "collectionStatus": "collected",
+      "reason": "",
+      "note": "Van arrived at 08:15 AM with siren.",
+      "timestamp": "2026-12-15T08:40:00+05:30",
+      "syncStatus": "synced"
+    },
+    {
+      "id": "2026-12-14_W03_0007",
+      "wardId": "W03",
+      "vanId": "VAN-01",
+      "driverId": "DRV-MHS-01",
+      "date": "2026-12-14",
+      "deviceId": "DEV-DEMO-0007",
+      "hadGarbage": false,
+      "collectionStatus": "no_garbage_today",
+      "reason": "",
+      "note": "",
+      "timestamp": "2026-12-14T08:30:00+05:30",
+      "syncStatus": "synced"
+    },
+    {
+      "id": "2026-12-13_W01_1012",
+      "wardId": "W01",
+      "vanId": "VAN-01",
+      "driverId": "DRV-MHS-01",
+      "date": "2026-12-13",
+      "deviceId": "DEV-MHS-1012",
+      "hadGarbage": true,
+      "collectionStatus": "missed_by_van",
+      "reason": "Van skipped internal lane behind Nagalpur circle.",
+      "note": "Requested driver alert.",
+      "timestamp": "2026-12-13T09:10:00+05:30",
+      "syncStatus": "synced"
+    }
+  ],
+  "bulkWasteBookings": [
+    {
+      "bookingId": "MHS-BLK-20261216-101",
+      "residentId": "RES-MHS-0001",
+      "deviceId": "DEV-DEMO-0007",
+      "residentName": "Tejashriben Patel",
+      "phone": "9825043241",
+      "wardId": "W03",
+      "wardName": "Ward 3 - Visnagar Link Road & Pilaji Ganj",
+      "address": "Patel Samaj Wadi, Visnagar Link Road, Mehsana 384001",
+      "location": {
+        "lat": 23.6038,
+        "lng": 72.4031
+      },
+      "occasion": "wedding_function",
+      "occasionLabelEn": "Wedding / Social Function",
+      "occasionLabelGu": "લગ્ન પ્રસંગ / સામાજિક કાર્યક્રમ",
+      "vehicleTier": "tractor_trolley",
+      "vehicleTierLabel": "Medium Tractor Trolley (Up to 1 Ton)",
+      "pickupDate": "2026-12-17",
+      "timeSlot": "14:00 - 17:00",
+      "amountInr": 550,
+      "paymentMethod": "UPI (GPay/PhonePe)",
+      "paymentStatus": "paid",
+      "paymentTxnId": "TXN-MHS-88419201",
+      "assignedVanId": "VAN-BULK-01",
+      "assignedVanPlate": "GJ-02-BW-2403",
+      "assignedDriverId": "DRV-MHS-03",
+      "status": "scheduled",
+      "createdAt": "2026-12-16T09:05:00+05:30"
+    },
+    {
+      "bookingId": "MHS-BLK-20261214-088",
+      "residentId": "RES-MHS-0003",
+      "deviceId": "DEV-MHS-1044",
+      "residentName": "Nehaben Desai",
+      "phone": "9909922334",
+      "wardId": "W02",
+      "wardName": "Ward 2 - Modhera Road & ONGC Nagar",
+      "address": "Qtr 48, ONGC Nagar, Modhera Road, Mehsana 384002",
+      "location": {
+        "lat": 23.5919,
+        "lng": 72.3788
+      },
+      "occasion": "home_renovation",
+      "occasionLabelEn": "Home Renovation / Debris",
+      "occasionLabelGu": "ઘર રિનોવેશન / બાંધકામ કચરો",
+      "vehicleTier": "heavy_dumper",
+      "vehicleTierLabel": "Heavy Hydraulic Dumper (Up to 3 Tons)",
+      "pickupDate": "2026-12-15",
+      "timeSlot": "08:00 - 11:00",
+      "amountInr": 1200,
+      "paymentMethod": "UPI",
+      "paymentStatus": "paid",
+      "paymentTxnId": "TXN-MHS-88410544",
+      "assignedVanId": "VAN-BULK-01",
+      "assignedVanPlate": "GJ-02-BW-2403",
+      "assignedDriverId": "DRV-MHS-03",
+      "status": "completed",
+      "createdAt": "2026-12-14T16:40:00+05:30"
+    }
+  ],
+  "serviceRatings": [
+    {
+      "id": "RAT-MHS-001",
+      "wardId": "W03",
+      "vanId": "VAN-01",
+      "driverId": "DRV-MHS-01",
+      "deviceId": "DEV-DEMO-0007",
+      "stars": 5,
+      "aspects": [
+        "on_time",
+        "courteous_staff",
+        "clean_sweep"
+      ],
+      "comment": "Van arrives cleanly around 8:10 AM along Visnagar Link Road.",
+      "createdAt": "2026-12-15T09:00:00+05:30"
+    },
+    {
+      "id": "RAT-MHS-002",
+      "wardId": "W01",
+      "vanId": "VAN-01",
+      "driverId": "DRV-MHS-01",
+      "deviceId": "DEV-MHS-1012",
+      "stars": 4,
+      "aspects": [
+        "on_time",
+        "zero_spillage"
+      ],
+      "comment": "Good service near Nagalpur, afternoon round would help.",
+      "createdAt": "2026-12-14T10:15:00+05:30"
+    },
+    {
+      "id": "RAT-MHS-003",
+      "wardId": "W02",
+      "vanId": "VAN-01",
+      "driverId": "DRV-MHS-01",
+      "deviceId": "DEV-MHS-1044",
+      "stars": 5,
+      "aspects": [
+        "on_time",
+        "clean_sweep",
+        "courteous_staff"
+      ],
+      "comment": "ONGC Nagar lanes kept very clean.",
+      "createdAt": "2026-12-14T11:30:00+05:30"
+    },
+    {
+      "id": "RAT-MHS-004",
+      "wardId": "W07",
+      "vanId": "VAN-02",
+      "driverId": "DRV-MHS-02",
+      "deviceId": "DEV-MHS-1089",
+      "stars": 3,
+      "aspects": [
+        "extra_van_needed"
+      ],
+      "comment": "Dediyasan GIDC housing lane needs a second evening trip.",
+      "createdAt": "2026-12-13T18:20:00+05:30"
+    }
+  ],
+  "extraVanRequests": [
+    {
+      "id": "EVR-MHS-001",
+      "wardId": "W07",
+      "wardName": "Ward 7 - Dediyasan GIDC & Bypass Zone",
+      "locality": "Dediyasan Industrial & Workers Housing Extension",
+      "requestedByDeviceId": "DEV-MHS-1089",
+      "householdsCount": 140,
+      "preferredSlot": "Evening (5:00 PM - 7:00 PM)",
+      "reason": "Rapidly growing residential tenements near GIDC bypass need an additional mini-tipper shift.",
+      "urgency": "high",
+      "status": "under_review",
+      "createdAt": "2026-12-14T14:15:00+05:30"
+    },
+    {
+      "id": "EVR-MHS-002",
+      "wardId": "W01",
+      "wardName": "Ward 1 - Radhanpur Road & Nagalpur",
+      "locality": "New Nagalpur Outer Row Houses",
+      "requestedByDeviceId": "DEV-MHS-1012",
+      "householdsCount": 85,
+      "preferredSlot": "Morning (9:30 AM - 11:00 AM)",
+      "reason": "Current van reaches full capacity before covering outer lane.",
+      "urgency": "medium",
+      "status": "approved_queued",
+      "createdAt": "2026-12-11T11:45:00+05:30"
+    }
+  ],
+  "dailyQuotes": [
+    {
+      "id": "Q-01",
+      "quoteEn": "\"Cleanliness is next to Godliness — let us keep every street in Mehsana plastic-free.\"",
+      "quoteGu": "\"સ્વચ્છતા ત્યાં પ્રભુતા — મહેસાણાની દરેક શેરીને પ્લાસ્ટિક-મુક્ત અને સ્વચ્છ રાખીએ.\"",
+      "authorEn": "Swachh Bharat Mission • Mehsana Nagarpalika",
+      "authorGu": "સ્વચ્છ ભારત મિશન • મહેસાણા નગરપાલિકા"
+    },
+    {
+      "id": "Q-02",
+      "quoteEn": "\"Segregate wet and dry waste at your doorstep to turn Mehsana's waste into green compost.\"",
+      "quoteGu": "\"ઘરેથી જ ભીનો અને સૂકો કચરો અલગ આપો, મહેસાણાને હરિયાળું અને કચરામુક્ત બનાવો.\"",
+      "authorEn": "Green Mehsana Civic Pledge",
+      "authorGu": "હરિયાળું મહેસાણા સંકલ્પ"
+    },
+    {
+      "id": "Q-03",
+      "quoteEn": "\"One clean lane inspires an entire ward. Report open drains and dumps in 10 seconds.\"",
+      "quoteGu": "\"એક સ્વચ્છ શેરી આખા વોર્ડને પ્રેરણા આપે છે. ગંદકી કે ખુલ્લી ગટર ૧૦ સેકન્ડમાં રિપોર્ટ કરો.\"",
+      "authorEn": "Citizen Sanitation Charter",
+      "authorGu": "નાગરિક સ્વચ્છતા અભિયાન"
+    }
+  ],
+  "cleanlinessDrives": [
+    {
+      "id": "DRV-EVENT-OCT2",
+      "badgeEn": "2nd Oct Mega Drive",
+      "badgeGu": "૨ ઓક્ટોબર મહાઅભિયાન",
+      "titleEn": "Gandhi Jayanti Swachhata Hi Seva Drive — Mehsana",
+      "titleGu": "ગાંધી જયંતિ 'સ્વચ્છતા હી સેવા' મેગા ડ્રાઇવ — મહેસાણા",
+      "descEn": "Mass plogging, drain desilting & zero-waste awareness across Radhanpur Rd, Modhera Rd & Toranwali Chowk.",
+      "descGu": "રાધનપુર રોડ, મોઢેરા રોડ અને તોરણવાળી ચોક ખાતે મેગા સફાઈ શ્રમદાન અને ઝીરો-વેસ્ટ અભિયાન.",
+      "dateLabel": "02 Oct • 07:30 AM",
+      "wardIds": [
+        "W01",
+        "W02",
+        "W05"
+      ],
+      "venue": "Toranwali Chowk & Radhanpur Circle",
+      "pledgeCount": 428
+    },
+    {
+      "id": "DRV-EVENT-PLASTIC",
+      "badgeEn": "Sunday Shramdaan",
+      "badgeGu": "રવિવાર શ્રમદાન",
+      "titleEn": "Plastic-Free Modhera Road & Pilaji Ganj Market Drive",
+      "titleGu": "પ્લાસ્ટિક-મુક્ત મોઢેરા રોડ અને પીલાજી ગંજ બજાર અભિયાન",
+      "descEn": "Shopkeepers & citizens unite for cloth-bag distribution and curb waste elimination.",
+      "descGu": "વેપારીઓ અને નાગરિકો સાથે મળી કાપડની થેલી વિતરણ અને બજાર સ્વચ્છતા અભિયાન.",
+      "dateLabel": "This Sunday • 08:00 AM",
+      "wardIds": [
+        "W02",
+        "W03"
+      ],
+      "venue": "Pilaji Ganj Market Gate",
+      "pledgeCount": 194
+    }
+  ],
+  "notices": [
+    {
+      "id": "NTC-MHS-001",
+      "title": "Morning Shift Dispatch - Mehsana",
+      "targetType": "all",
+      "targetId": null,
+      "message": "All GJ-02 collection vans start doorstep routes at 07:00 AM sharp across Wards W01-W08.",
+      "createdAt": "2026-12-16T06:30:00+05:30",
+      "createdBy": "STF-CO-01",
+      "language": "gu"
+    },
+    {
+      "id": "NTC-MHS-002",
+      "title": "Modhera Road Flyover Diversion",
+      "targetType": "ward",
+      "targetId": "W02",
+      "message": "Use ONGC Nagar service lane between 08:00 AM and 10:00 AM due to stormwater cleaning.",
+      "createdAt": "2026-12-16T07:15:00+05:30",
+      "createdBy": "STF-INS-01",
+      "language": "gu"
+    },
+    {
+      "id": "NTC-MHS-003",
+      "title": "Bulk Tipper Assigned for Event Pickup",
+      "targetType": "van",
+      "targetId": "VAN-BULK-01",
+      "message": "Booking MHS-BLK-101 scheduled at Patel Samaj Wadi, Visnagar Link Road.",
+      "createdAt": "2026-12-16T09:10:00+05:30",
+      "createdBy": "STF-CO-01",
+      "language": "en"
+    }
+  ],
+  "performanceMetrics30Days": {
+    "summary": {
+      "totalWards": 8,
+      "totalVans": 3,
+      "totalDrivers": 3,
+      "totalHouseholdsServed": 25160,
+      "avgCollectionRatePct": 93.1,
+      "totalWasteCollectedTons30d": 1260.0,
+      "totalComplaints30d": 387,
+      "totalResolved30d": 379,
+      "avgSlaCompliancePct": 93.8,
+      "avgCitizenRating": 4.44,
+      "totalBulkBookings30d": 60,
+      "totalBulkRevenueInr30d": 33000
+    },
+    "wardBreakdown": [
+      {
+        "wardId": "W01",
+        "collectionRatePct": 93.4,
+        "avgRating": 4.4,
+        "complaints30d": 48,
+        "resolved30d": 45,
+        "slaPct": 93.8
+      },
+      {
+        "wardId": "W02",
+        "collectionRatePct": 95.8,
+        "avgRating": 4.7,
+        "complaints30d": 39,
+        "resolved30d": 38,
+        "slaPct": 97.4
+      },
+      {
+        "wardId": "W03",
+        "collectionRatePct": 96.2,
+        "avgRating": 4.8,
+        "complaints30d": 52,
+        "resolved30d": 50,
+        "slaPct": 96.1
+      },
+      {
+        "wardId": "W04",
+        "collectionRatePct": 92.1,
+        "avgRating": 4.3,
+        "complaints30d": 41,
+        "resolved30d": 38,
+        "slaPct": 92.7
+      },
+      {
+        "wardId": "W05",
+        "collectionRatePct": 91.5,
+        "avgRating": 4.2,
+        "complaints30d": 44,
+        "resolved30d": 40,
+        "slaPct": 90.9
+      },
+      {
+        "wardId": "W06",
+        "collectionRatePct": 94.9,
+        "avgRating": 4.6,
+        "complaints30d": 33,
+        "resolved30d": 32,
+        "slaPct": 96.9
+      },
+      {
+        "wardId": "W07",
+        "collectionRatePct": 88.2,
+        "avgRating": 3.8,
+        "complaints30d": 37,
+        "resolved30d": 32,
+        "slaPct": 86.5
+      },
+      {
+        "wardId": "W08",
+        "collectionRatePct": 90.6,
+        "avgRating": 4.1,
+        "complaints30d": 35,
+        "resolved30d": 32,
+        "slaPct": 91.4
+      }
+    ],
+    "dailySeries": [
+      {
+        "date": "2026-11-17",
+        "collectionRatePct": 89.5,
+        "totalWasteTons": 38.5,
+        "segregatedWastePct": 72.0,
+        "complaintsLogged": 10,
+        "complaintsResolved": 10,
+        "slaCompliancePct": 91.0,
+        "avgCitizenRating": 4.2,
+        "bulkBookingsCount": 1,
+        "bulkBookingsRevenueInr": 550,
+        "activeVansCount": 3
+      },
+      {
+        "date": "2026-11-18",
+        "collectionRatePct": 90.6,
+        "totalWasteTons": 39.9,
+        "segregatedWastePct": 73.3,
+        "complaintsLogged": 13,
+        "complaintsResolved": 12,
+        "slaCompliancePct": 92.0,
+        "avgCitizenRating": 4.32,
+        "bulkBookingsCount": 2,
+        "bulkBookingsRevenueInr": 1100,
+        "activeVansCount": 3
+      },
+      {
+        "date": "2026-11-19",
+        "collectionRatePct": 91.7,
+        "totalWasteTons": 41.3,
+        "segregatedWastePct": 74.6,
+        "complaintsLogged": 16,
+        "complaintsResolved": 16,
+        "slaCompliancePct": 93.0,
+        "avgCitizenRating": 4.44,
+        "bulkBookingsCount": 3,
+        "bulkBookingsRevenueInr": 1650,
+        "activeVansCount": 3
+      },
+      {
+        "date": "2026-11-20",
+        "collectionRatePct": 92.8,
+        "totalWasteTons": 42.7,
+        "segregatedWastePct": 75.9,
+        "complaintsLogged": 12,
+        "complaintsResolved": 12,
+        "slaCompliancePct": 94.0,
+        "avgCitizenRating": 4.56,
+        "bulkBookingsCount": 1,
+        "bulkBookingsRevenueInr": 550,
+        "activeVansCount": 3
+      },
+      {
+        "date": "2026-11-21",
+        "collectionRatePct": 93.9,
+        "totalWasteTons": 44.1,
+        "segregatedWastePct": 77.2,
+        "complaintsLogged": 15,
+        "complaintsResolved": 15,
+        "slaCompliancePct": 95.0,
+        "avgCitizenRating": 4.68,
+        "bulkBookingsCount": 2,
+        "bulkBookingsRevenueInr": 1100,
+        "activeVansCount": 3
+      },
+      {
+        "date": "2026-11-22",
+        "collectionRatePct": 95.0,
+        "totalWasteTons": 45.5,
+        "segregatedWastePct": 78.5,
+        "complaintsLogged": 11,
+        "complaintsResolved": 10,
+        "slaCompliancePct": 96.0,
+        "avgCitizenRating": 4.2,
+        "bulkBookingsCount": 3,
+        "bulkBookingsRevenueInr": 1650,
+        "activeVansCount": 3
+      },
+      {
+        "date": "2026-11-23",
+        "collectionRatePct": 96.1,
+        "totalWasteTons": 38.5,
+        "segregatedWastePct": 79.8,
+        "complaintsLogged": 14,
+        "complaintsResolved": 14,
+        "slaCompliancePct": 97.0,
+        "avgCitizenRating": 4.32,
+        "bulkBookingsCount": 1,
+        "bulkBookingsRevenueInr": 550,
+        "activeVansCount": 3
+      },
+      {
+        "date": "2026-11-24",
+        "collectionRatePct": 97.2,
+        "totalWasteTons": 39.9,
+        "segregatedWastePct": 81.1,
+        "complaintsLogged": 10,
+        "complaintsResolved": 10,
+        "slaCompliancePct": 91.0,
+        "avgCitizenRating": 4.44,
+        "bulkBookingsCount": 2,
+        "bulkBookingsRevenueInr": 1100,
+        "activeVansCount": 3
+      },
+      {
+        "date": "2026-11-25",
+        "collectionRatePct": 89.5,
+        "totalWasteTons": 41.3,
+        "segregatedWastePct": 82.4,
+        "complaintsLogged": 13,
+        "complaintsResolved": 13,
+        "slaCompliancePct": 92.0,
+        "avgCitizenRating": 4.56,
+        "bulkBookingsCount": 3,
+        "bulkBookingsRevenueInr": 1650,
+        "activeVansCount": 3
+      },
+      {
+        "date": "2026-11-26",
+        "collectionRatePct": 90.6,
+        "totalWasteTons": 42.7,
+        "segregatedWastePct": 72.0,
+        "complaintsLogged": 16,
+        "complaintsResolved": 15,
+        "slaCompliancePct": 93.0,
+        "avgCitizenRating": 4.68,
+        "bulkBookingsCount": 1,
+        "bulkBookingsRevenueInr": 550,
+        "activeVansCount": 3
+      },
+      {
+        "date": "2026-11-27",
+        "collectionRatePct": 91.7,
+        "totalWasteTons": 44.1,
+        "segregatedWastePct": 73.3,
+        "complaintsLogged": 12,
+        "complaintsResolved": 12,
+        "slaCompliancePct": 94.0,
+        "avgCitizenRating": 4.2,
+        "bulkBookingsCount": 2,
+        "bulkBookingsRevenueInr": 1100,
+        "activeVansCount": 3
+      },
+      {
+        "date": "2026-11-28",
+        "collectionRatePct": 92.8,
+        "totalWasteTons": 45.5,
+        "segregatedWastePct": 74.6,
+        "complaintsLogged": 15,
+        "complaintsResolved": 15,
+        "slaCompliancePct": 95.0,
+        "avgCitizenRating": 4.32,
+        "bulkBookingsCount": 3,
+        "bulkBookingsRevenueInr": 1650,
+        "activeVansCount": 3
+      },
+      {
+        "date": "2026-11-29",
+        "collectionRatePct": 93.9,
+        "totalWasteTons": 38.5,
+        "segregatedWastePct": 75.9,
+        "complaintsLogged": 11,
+        "complaintsResolved": 11,
+        "slaCompliancePct": 96.0,
+        "avgCitizenRating": 4.44,
+        "bulkBookingsCount": 1,
+        "bulkBookingsRevenueInr": 550,
+        "activeVansCount": 3
+      },
+      {
+        "date": "2026-11-30",
+        "collectionRatePct": 95.0,
+        "totalWasteTons": 39.9,
+        "segregatedWastePct": 77.2,
+        "complaintsLogged": 14,
+        "complaintsResolved": 13,
+        "slaCompliancePct": 97.0,
+        "avgCitizenRating": 4.56,
+        "bulkBookingsCount": 2,
+        "bulkBookingsRevenueInr": 1100,
+        "activeVansCount": 3
+      },
+      {
+        "date": "2026-12-01",
+        "collectionRatePct": 96.1,
+        "totalWasteTons": 41.3,
+        "segregatedWastePct": 78.5,
+        "complaintsLogged": 10,
+        "complaintsResolved": 10,
+        "slaCompliancePct": 91.0,
+        "avgCitizenRating": 4.68,
+        "bulkBookingsCount": 3,
+        "bulkBookingsRevenueInr": 1650,
+        "activeVansCount": 3
+      },
+      {
+        "date": "2026-12-02",
+        "collectionRatePct": 97.2,
+        "totalWasteTons": 42.7,
+        "segregatedWastePct": 79.8,
+        "complaintsLogged": 13,
+        "complaintsResolved": 13,
+        "slaCompliancePct": 92.0,
+        "avgCitizenRating": 4.2,
+        "bulkBookingsCount": 1,
+        "bulkBookingsRevenueInr": 550,
+        "activeVansCount": 3
+      },
+      {
+        "date": "2026-12-03",
+        "collectionRatePct": 89.5,
+        "totalWasteTons": 44.1,
+        "segregatedWastePct": 81.1,
+        "complaintsLogged": 16,
+        "complaintsResolved": 16,
+        "slaCompliancePct": 93.0,
+        "avgCitizenRating": 4.32,
+        "bulkBookingsCount": 2,
+        "bulkBookingsRevenueInr": 1100,
+        "activeVansCount": 3
+      },
+      {
+        "date": "2026-12-04",
+        "collectionRatePct": 90.6,
+        "totalWasteTons": 45.5,
+        "segregatedWastePct": 82.4,
+        "complaintsLogged": 12,
+        "complaintsResolved": 11,
+        "slaCompliancePct": 94.0,
+        "avgCitizenRating": 4.44,
+        "bulkBookingsCount": 3,
+        "bulkBookingsRevenueInr": 1650,
+        "activeVansCount": 3
+      },
+      {
+        "date": "2026-12-05",
+        "collectionRatePct": 91.7,
+        "totalWasteTons": 38.5,
+        "segregatedWastePct": 72.0,
+        "complaintsLogged": 15,
+        "complaintsResolved": 15,
+        "slaCompliancePct": 95.0,
+        "avgCitizenRating": 4.56,
+        "bulkBookingsCount": 1,
+        "bulkBookingsRevenueInr": 550,
+        "activeVansCount": 3
+      },
+      {
+        "date": "2026-12-06",
+        "collectionRatePct": 92.8,
+        "totalWasteTons": 39.9,
+        "segregatedWastePct": 73.3,
+        "complaintsLogged": 11,
+        "complaintsResolved": 11,
+        "slaCompliancePct": 96.0,
+        "avgCitizenRating": 4.68,
+        "bulkBookingsCount": 2,
+        "bulkBookingsRevenueInr": 1100,
+        "activeVansCount": 3
+      },
+      {
+        "date": "2026-12-07",
+        "collectionRatePct": 93.9,
+        "totalWasteTons": 41.3,
+        "segregatedWastePct": 74.6,
+        "complaintsLogged": 14,
+        "complaintsResolved": 14,
+        "slaCompliancePct": 97.0,
+        "avgCitizenRating": 4.2,
+        "bulkBookingsCount": 3,
+        "bulkBookingsRevenueInr": 1650,
+        "activeVansCount": 3
+      },
+      {
+        "date": "2026-12-08",
+        "collectionRatePct": 95.0,
+        "totalWasteTons": 42.7,
+        "segregatedWastePct": 75.9,
+        "complaintsLogged": 10,
+        "complaintsResolved": 9,
+        "slaCompliancePct": 91.0,
+        "avgCitizenRating": 4.32,
+        "bulkBookingsCount": 1,
+        "bulkBookingsRevenueInr": 550,
+        "activeVansCount": 3
+      },
+      {
+        "date": "2026-12-09",
+        "collectionRatePct": 96.1,
+        "totalWasteTons": 44.1,
+        "segregatedWastePct": 77.2,
+        "complaintsLogged": 13,
+        "complaintsResolved": 13,
+        "slaCompliancePct": 92.0,
+        "avgCitizenRating": 4.44,
+        "bulkBookingsCount": 2,
+        "bulkBookingsRevenueInr": 1100,
+        "activeVansCount": 3
+      },
+      {
+        "date": "2026-12-10",
+        "collectionRatePct": 97.2,
+        "totalWasteTons": 45.5,
+        "segregatedWastePct": 78.5,
+        "complaintsLogged": 16,
+        "complaintsResolved": 16,
+        "slaCompliancePct": 93.0,
+        "avgCitizenRating": 4.56,
+        "bulkBookingsCount": 3,
+        "bulkBookingsRevenueInr": 1650,
+        "activeVansCount": 3
+      },
+      {
+        "date": "2026-12-11",
+        "collectionRatePct": 89.5,
+        "totalWasteTons": 38.5,
+        "segregatedWastePct": 79.8,
+        "complaintsLogged": 12,
+        "complaintsResolved": 12,
+        "slaCompliancePct": 94.0,
+        "avgCitizenRating": 4.68,
+        "bulkBookingsCount": 1,
+        "bulkBookingsRevenueInr": 550,
+        "activeVansCount": 3
+      },
+      {
+        "date": "2026-12-12",
+        "collectionRatePct": 90.6,
+        "totalWasteTons": 39.9,
+        "segregatedWastePct": 81.1,
+        "complaintsLogged": 15,
+        "complaintsResolved": 14,
+        "slaCompliancePct": 95.0,
+        "avgCitizenRating": 4.2,
+        "bulkBookingsCount": 2,
+        "bulkBookingsRevenueInr": 1100,
+        "activeVansCount": 3
+      },
+      {
+        "date": "2026-12-13",
+        "collectionRatePct": 91.7,
+        "totalWasteTons": 41.3,
+        "segregatedWastePct": 82.4,
+        "complaintsLogged": 11,
+        "complaintsResolved": 11,
+        "slaCompliancePct": 96.0,
+        "avgCitizenRating": 4.32,
+        "bulkBookingsCount": 3,
+        "bulkBookingsRevenueInr": 1650,
+        "activeVansCount": 3
+      },
+      {
+        "date": "2026-12-14",
+        "collectionRatePct": 92.8,
+        "totalWasteTons": 42.7,
+        "segregatedWastePct": 72.0,
+        "complaintsLogged": 14,
+        "complaintsResolved": 14,
+        "slaCompliancePct": 97.0,
+        "avgCitizenRating": 4.44,
+        "bulkBookingsCount": 1,
+        "bulkBookingsRevenueInr": 550,
+        "activeVansCount": 3
+      },
+      {
+        "date": "2026-12-15",
+        "collectionRatePct": 93.9,
+        "totalWasteTons": 44.1,
+        "segregatedWastePct": 73.3,
+        "complaintsLogged": 10,
+        "complaintsResolved": 10,
+        "slaCompliancePct": 91.0,
+        "avgCitizenRating": 4.56,
+        "bulkBookingsCount": 2,
+        "bulkBookingsRevenueInr": 1100,
+        "activeVansCount": 3
+      },
+      {
+        "date": "2026-12-16",
+        "collectionRatePct": 95.0,
+        "totalWasteTons": 45.5,
+        "segregatedWastePct": 74.6,
+        "complaintsLogged": 13,
+        "complaintsResolved": 12,
+        "slaCompliancePct": 92.0,
+        "avgCitizenRating": 4.68,
+        "bulkBookingsCount": 3,
+        "bulkBookingsRevenueInr": 1650,
+        "activeVansCount": 3
+      }
+    ]
+  }
+}

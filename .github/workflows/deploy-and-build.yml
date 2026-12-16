@@ -2,7 +2,7 @@ name: Safaai Saathi CI, Web & Android APK Deployment
 
 on:
   push:
-    branches: [ main, master, demoseeding ]
+    branches: [ main, master, demoseeding, coordinate-testing ]
   workflow_dispatch:
 
 permissions:
