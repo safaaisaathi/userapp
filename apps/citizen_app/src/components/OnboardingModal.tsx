@@ -69,9 +69,35 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
   };
 
   const handleGpsDetect = () => {
-    const finalAddr = 'Near Panchmahal District Collectorate, Godhra 389001';
-    setAddressInput(finalAddr);
-    StorageService.setCitizenAddress(finalAddr, 'W03');
+    if (typeof navigator !== 'undefined' && navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(
+        async pos => {
+          const coords = {
+            lat: Number(pos.coords.latitude.toFixed(6)),
+            lng: Number(pos.coords.longitude.toFixed(6)),
+          };
+          const realAddr = await GeoService.reverseGeocode(coords);
+          const matchedWard = GeoService.findWardByLocation(coords);
+          const finalAddr =
+            realAddr ||
+            (matchedWard
+              ? `${matchedWard.name}, Mehsana ${matchedWard.pinCode || '384001'}`
+              : 'Visnagar Link Road & Pilaji Ganj, Mehsana 384001');
+          setAddressInput(finalAddr);
+          StorageService.setCitizenAddress(finalAddr, matchedWard?.id);
+        },
+        _err => {
+          const fallbackAddr = 'Visnagar Link Road & Pilaji Ganj, Mehsana 384001';
+          setAddressInput(fallbackAddr);
+          StorageService.setCitizenAddress(fallbackAddr, 'W03');
+        },
+        { enableHighAccuracy: true, timeout: 8000 }
+      );
+    } else {
+      const fallbackAddr = 'Visnagar Link Road & Pilaji Ganj, Mehsana 384001';
+      setAddressInput(fallbackAddr);
+      StorageService.setCitizenAddress(fallbackAddr, 'W03');
+    }
   };
 
   const onTouchStart = (e: React.TouchEvent) => {

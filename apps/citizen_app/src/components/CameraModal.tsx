@@ -40,7 +40,6 @@ export const CameraModal: React.FC<CameraModalProps> = ({
       return;
     }
 
-    // Auto-initiate camera on modal open
     startCamera();
 
     return () => {
@@ -53,21 +52,18 @@ export const CameraModal: React.FC<CameraModalProps> = ({
       throw new Error('navigator.mediaDevices.getUserMedia not supported');
     }
 
-    // 1. Try environment/user ideal constraints
     try {
       return await navigator.mediaDevices.getUserMedia({
         video: { facingMode: { ideal: facingMode } },
         audio: false,
       });
     } catch {
-      // 2. Try simple facingMode
       try {
         return await navigator.mediaDevices.getUserMedia({
           video: { facingMode },
           audio: false,
         });
       } catch {
-        // 3. Fallback to basic video without constraints
         return await navigator.mediaDevices.getUserMedia({
           video: true,
           audio: false,
@@ -92,9 +88,7 @@ export const CameraModal: React.FC<CameraModalProps> = ({
         videoRef.current.muted = true;
         try {
           await videoRef.current.play();
-        } catch {
-          // Play was prevented or user gesture needed
-        }
+        } catch {}
       }
       setCameraLoading(false);
     } catch (err: any) {
@@ -156,26 +150,24 @@ export const CameraModal: React.FC<CameraModalProps> = ({
       if (ctx) {
         ctx.drawImage(source, 0, 0, canvas.width, canvas.height);
 
-        // Watermark band
         const barHeight = Math.max(70, Math.floor(canvas.height * 0.11));
         ctx.fillStyle = 'rgba(0, 0, 0, 0.78)';
         ctx.fillRect(0, canvas.height - barHeight, canvas.width, barHeight);
 
-        // Watermark text
         ctx.fillStyle = '#FFFFFF';
         ctx.font = `bold ${Math.max(16, Math.floor(barHeight * 0.32))}px sans-serif`;
         ctx.fillText(
-          `📍 Panchmahal Civic Verification  |  🕒 ${timeStr}`,
+          `📍 GPS: ${coords.lat.toFixed(5)}, ${coords.lng.toFixed(5)}  |  🕒 ${timeStr}`,
           24,
-          canvas.height - (barHeight * 0.52)
+          canvas.height - barHeight * 0.52
         );
 
         ctx.fillStyle = '#6DB36F';
         ctx.font = `${Math.max(13, Math.floor(barHeight * 0.24))}px sans-serif`;
         ctx.fillText(
-          '✓ Direct Camera Snapshot - Panchmahal Godhra',
+          '✓ Direct Camera Snapshot - Safaai Saathi Mehsana',
           24,
-          canvas.height - (barHeight * 0.18)
+          canvas.height - barHeight * 0.18
         );
 
         const photoDataUrl = canvas.toDataURL('image/jpeg', 0.85);
@@ -185,8 +177,22 @@ export const CameraModal: React.FC<CameraModalProps> = ({
       }
     };
 
-    // Apply Panchmahal Godhra watermark without querying device GPS
-    applyWatermark(initialCoords || { lat: 22.7645, lng: 73.6015 });
+    if (typeof navigator !== 'undefined' && navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(
+        pos => {
+          applyWatermark({
+            lat: Number(pos.coords.latitude.toFixed(6)),
+            lng: Number(pos.coords.longitude.toFixed(6)),
+          });
+        },
+        _err => {
+          applyWatermark(initialCoords || { lat: 23.6000, lng: 72.4000 });
+        },
+        { enableHighAccuracy: true, timeout: 5000, maximumAge: 0 }
+      );
+    } else {
+      applyWatermark(initialCoords || { lat: 23.6000, lng: 72.4000 });
+    }
   };
 
   const takeLiveSnapshot = () => {
@@ -215,7 +221,6 @@ export const CameraModal: React.FC<CameraModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 bg-black flex flex-col items-center justify-between overflow-hidden">
-      {/* Hidden native camera capture input (100% Android hardware support) */}
       <input
         type="file"
         accept="image/*"
@@ -225,7 +230,6 @@ export const CameraModal: React.FC<CameraModalProps> = ({
         onChange={handleNativeFileChange}
       />
 
-      {/* Top Glass Control Bar */}
       <div className="w-full max-w-md px-5 pt-8 pb-3 flex items-center justify-between text-white z-20">
         <button
           onClick={onClose}
@@ -249,10 +253,8 @@ export const CameraModal: React.FC<CameraModalProps> = ({
         </button>
       </div>
 
-      {/* Main Viewfinder OR Permission Request Dialog */}
       <div className="relative w-full max-w-md flex-1 flex items-center justify-center px-6">
         {hasPermission === false && !capturedImage ? (
-          // Camera Fallback & Native Camera Trigger Card
           <div className="w-full bg-[#16221B] rounded-[28px] p-6 text-center border border-[#6DB36F]/40 shadow-2xl flex flex-col items-center gap-4">
             <div className="w-16 h-16 rounded-full bg-[#1B7A3F]/30 text-[#6DB36F] flex items-center justify-center animate-pulse">
               <Camera className="w-8 h-8" />
@@ -298,93 +300,73 @@ export const CameraModal: React.FC<CameraModalProps> = ({
             </div>
           </div>
         ) : capturedImage ? (
-          // Captured Preview
-          <div className="relative w-full aspect-[4/3] rounded-[24px] overflow-hidden border-2 border-white/20 shadow-2xl bg-neutral-900">
+          <div className="w-full aspect-[3/4] max-h-[65vh] rounded-[28px] overflow-hidden border-2 border-[#6DB36F] shadow-2xl bg-neutral-900 flex items-center justify-center">
             <img src={capturedImage} alt="Captured" className="w-full h-full object-cover" />
-            <div className="absolute top-3 left-3 bg-black/70 backdrop-blur-md px-3 py-1 rounded-full text-xs text-white flex items-center gap-1.5 border border-[#6DB36F]/40">
-              <Check className="w-3.5 h-3.5 text-[#6DB36F]" />
-              <span>{t.verified}</span>
-            </div>
           </div>
         ) : (
-          // Live Video Stream with Corner Brackets
-          <div className="relative w-full aspect-[4/3] rounded-[24px] overflow-hidden bg-neutral-900 flex items-center justify-center">
+          <div className="relative w-full aspect-[3/4] max-h-[65vh] rounded-[28px] overflow-hidden border-2 border-white/20 shadow-2xl bg-neutral-900">
             <video
               ref={videoRef}
+              autoPlay
               playsInline
               muted
-              autoPlay
               className="w-full h-full object-cover"
             />
-
-            {/* Corner Brackets Overlay */}
-            <div className="absolute inset-4 pointer-events-none">
-              <div className="absolute top-0 left-0 w-10 h-10 border-t-4 border-l-4 border-white rounded-tl-xl" />
-              <div className="absolute top-0 right-0 w-10 h-10 border-t-4 border-r-4 border-white rounded-tr-xl" />
-              <div className="absolute bottom-0 left-0 w-10 h-10 border-b-4 border-l-4 border-white rounded-bl-xl" />
-              <div className="absolute bottom-0 right-0 w-10 h-10 border-b-4 border-r-4 border-white rounded-br-xl" />
-            </div>
-
-            {/* Center target guide */}
-            <div className="w-12 h-12 rounded-full border border-white/40 flex items-center justify-center pointer-events-none">
-              <div className="w-2 h-2 rounded-full bg-white/70" />
-            </div>
-
             {cameraLoading && (
-              <div className="absolute inset-0 bg-neutral-900/90 flex flex-col items-center justify-center text-white gap-2">
-                <RefreshCw className="w-8 h-8 animate-spin text-[#6DB36F]" />
-                <span className="text-sm">Starting camera...</span>
+              <div className="absolute inset-0 bg-black/70 flex flex-col items-center justify-center text-white text-xs gap-2">
+                <RefreshCw className="w-6 h-6 animate-spin text-[#6DB36F]" />
+                <span>{lang === 'gu' ? 'કેમેરો ચાલુ થઈ રહ્યો છે...' : 'Initializing Live Camera...'}</span>
               </div>
             )}
           </div>
         )}
       </div>
 
-      {/* Notice Tag */}
-      <div className="w-full max-w-md px-6 text-center text-white/80 my-2">
-        <p className="text-xs leading-relaxed text-[#B5CF8A]">
+      <div className="w-full max-w-md px-6 pt-3 pb-10 flex flex-col items-center gap-4 text-white z-20">
+        <p className="text-[11px] text-[#DCE5D9] text-center max-w-xs leading-snug">
           {t.cameraOnlyNotice}
         </p>
-      </div>
 
-      {/* Bottom Controls */}
-      <div className="w-full max-w-md px-6 pb-8 pt-2 flex flex-col items-center gap-3">
         {capturedImage ? (
-          <div className="w-full flex gap-3">
+          <div className="w-full flex items-center gap-3">
             <button
               onClick={handleRetake}
-              className="flex-1 h-14 rounded-full border-2 border-white/30 text-white font-medium hover:bg-white/10 active:scale-95 transition"
+              className="flex-1 h-14 rounded-full bg-white/15 backdrop-blur-md text-white font-semibold text-sm flex items-center justify-center gap-2 border border-white/20 active:scale-95 transition"
             >
-              {t.retake}
+              <RefreshCw className="w-4 h-4" />
+              <span>{t.retake}</span>
             </button>
             <button
               onClick={handleConfirm}
-              className="flex-1 h-14 rounded-full bg-[#1B7A3F] hover:bg-[#146B3A] text-white font-semibold flex items-center justify-center gap-2 active:scale-95 transition shadow-lg"
+              className="flex-1 h-14 rounded-full bg-[#6DB36F] text-[#111A14] font-bold text-sm flex items-center justify-center gap-2 shadow-lg active:scale-95 transition"
             >
               <Check className="w-5 h-5" />
-              {t.usePhoto}
+              <span>{t.usePhoto}</span>
             </button>
           </div>
-        ) : hasPermission ? (
-          <div className="w-full flex flex-col gap-2.5">
-            <button
-              onClick={takeLiveSnapshot}
-              className="w-full h-14 rounded-full bg-white text-[#111A14] font-semibold text-lg flex items-center justify-center gap-2 active:scale-95 transition shadow-2xl"
-            >
-              <span>{t.takePhoto}</span>
-              <Camera className="w-5 h-5 text-[#111A14]" />
-            </button>
-
-            {/* Secondary Option: Launch Native Camera */}
-            <button
-              onClick={openNativeCamera}
-              className="text-xs text-white/70 hover:text-white flex items-center justify-center gap-1.5 py-1"
-            >
-              <Smartphone className="w-3.5 h-3.5" />
-              <span>{lang === 'gu' ? 'ફોન કેમેરા એપ્લિકેશન વાપરો' : 'Switch to Phone Camera App'}</span>
-            </button>
-          </div>
-        ) : null}
+        ) : (
+          hasPermission === true && (
+            <div className="flex items-center gap-4">
+              <button
+                onClick={takeLiveSnapshot}
+                className="w-20 h-20 rounded-full border-4 border-white p-1.5 flex items-center justify-center active:scale-90 transition shadow-2xl"
+                aria-label="Capture photo"
+              >
+                <div className="w-full h-full rounded-full bg-white flex items-center justify-center text-[#111A14]">
+                  <Camera className="w-8 h-8" />
+                </div>
+              </button>
+              <button
+                onClick={openNativeCamera}
+                className="px-3.5 py-2 rounded-full bg-white/15 backdrop-blur-md text-white text-xs font-semibold flex items-center gap-1.5 border border-white/20 active:scale-95 transition"
+                title="Use Native Camera App"
+              >
+                <Smartphone className="w-4 h-4" />
+                <span>{lang === 'gu' ? 'ફોન કેમેરો' : 'Native Cam'}</span>
+              </button>
+            </div>
+          )
+        )}
       </div>
     </div>
   );

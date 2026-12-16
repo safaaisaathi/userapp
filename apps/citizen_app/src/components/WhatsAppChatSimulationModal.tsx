@@ -126,7 +126,7 @@ export const WhatsAppChatSimulationModal: React.FC<WhatsAppChatSimulationModalPr
             {/* Header with Government Seal */}
             <div className="border-b border-[#E9EDEF] dark:border-[#2A3942] pb-2">
               <span className="text-[10px] font-bold text-[#075E54] dark:text-[#25D366] uppercase tracking-wider block">
-                🏛️ પંચમહાલ જિલ્લા સ્વચ્છતા સમિતિ - ગોધરા
+                🏛️ મહેસાણા નગરપાલિકા સ્વચ્છતા સમિતિ - મહેસાણા
               </span>
               <h4 className="text-xs font-bold text-[#111A14] dark:text-[#E9EDEF] mt-0.5">
                 ✅ ફરિયાદ સ્વીકૃતિ રસીદ (Official Ticket)
@@ -169,12 +169,12 @@ export const WhatsAppChatSimulationModal: React.FC<WhatsAppChatSimulationModalPr
 
               <div>
                 <span className="font-bold">📍 વિસ્તાર / Address: </span>
-                <span>{complaint.address || 'Godhra, Panchmahal'}</span>
+                <span>{complaint.address || 'Mehsana, Gujarat'}</span>
               </div>
 
               <div>
                 <span className="font-bold">👨‍💼 વોર્ડ સુપરવાઇઝર: </span>
-                <span>{complaint.assignedName || 'Ward Inspector'} ({complaint.assignedPhone || '02672-242000'})</span>
+                <span>{complaint.assignedName || 'Ward Inspector'} ({complaint.assignedPhone || '02762-222200'})</span>
               </div>
 
               <div>

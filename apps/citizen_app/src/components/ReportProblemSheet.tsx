@@ -38,7 +38,7 @@ export const ReportProblemSheet: React.FC<ReportProblemSheetProps> = ({
   const [photoUrl, setPhotoUrl] = useState<string | null>(null);
   const [realAddress, setRealAddress] = useState<string | null>(null);
 
-  // High-accuracy GPS auto-detection state
+  // High-accuracy GPS auto-detection state (exact coordinate mode)
   const [capturedLocation, setCapturedLocation] = useState<LocationCoords | null>(userLocation || null);
   const [detectedWard, setDetectedWard] = useState<Ward>(
     userLocation ? GeoService.findWardByLocation(userLocation) || currentWard : currentWard
@@ -53,7 +53,6 @@ export const ReportProblemSheet: React.FC<ReportProblemSheetProps> = ({
   const [error, setError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  // Auto-detect GPS coordinates on modal open
   useEffect(() => {
     if (!isOpen) {
       setError(null);
@@ -66,7 +65,6 @@ export const ReportProblemSheet: React.FC<ReportProblemSheetProps> = ({
     setGpsStatus('detecting');
     setError(null);
 
-    // Seed immediately with initial userLocation if available to avoid waiting
     if (userLocation) {
       setCapturedLocation(userLocation);
       const matched = GeoService.findWardByLocation(userLocation) || currentWard;
@@ -74,21 +72,46 @@ export const ReportProblemSheet: React.FC<ReportProblemSheetProps> = ({
       setGpsAccuracy(5);
     }
 
-    // Simulated Godhra, Panchmahal coordinates for the active ward (protecting citizen GPS privacy)
-    const base = userLocation || currentWard.center;
-    const jitterLat = base.lat + (Math.random() - 0.5) * 0.0010;
-    const jitterLng = base.lng + (Math.random() - 0.5) * 0.0010;
-    const coords: LocationCoords = {
-      lat: Number(jitterLat.toFixed(5)),
-      lng: Number(jitterLng.toFixed(5)),
-    };
-    setCapturedLocation(coords);
-    const matched = GeoService.findWardByLocation(coords) || currentWard;
-    setDetectedWard(matched);
-    setGpsAccuracy(4);
-    setGpsStatus('acquired');
-    const defaultAddr = `${matched.name}, Godhra, Panchmahal 389001`;
-    setRealAddress(defaultAddr);
+    if (typeof navigator !== 'undefined' && navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(
+        position => {
+          const coords: LocationCoords = {
+            lat: Number(position.coords.latitude.toFixed(6)),
+            lng: Number(position.coords.longitude.toFixed(6)),
+          };
+          setCapturedLocation(coords);
+          const matched = GeoService.findWardByLocation(coords) || currentWard;
+          setDetectedWard(matched);
+          setGpsAccuracy(Math.round(position.coords.accuracy || 4));
+          setGpsStatus('acquired');
+
+          GeoService.reverseGeocode(coords).then(addr => {
+            if (addr) {
+              setRealAddress(addr);
+            } else {
+              setRealAddress(`${matched.name}, Mehsana ${matched.pinCode || '384001'}`);
+            }
+          });
+        },
+        err => {
+          console.warn('GPS hardware auto-detect notice:', err);
+          const fallback = userLocation || currentWard.center;
+          setCapturedLocation(fallback);
+          const matched = GeoService.findWardByLocation(fallback) || currentWard;
+          setDetectedWard(matched);
+          setGpsAccuracy(12);
+          setGpsStatus('fallback');
+          setRealAddress(`${matched.name}, Mehsana ${matched.pinCode || '384001'}`);
+        },
+        { enableHighAccuracy: true, timeout: 7000, maximumAge: 0 }
+      );
+    } else {
+      const fallback = userLocation || currentWard.center;
+      setCapturedLocation(fallback);
+      setDetectedWard(currentWard);
+      setGpsStatus('fallback');
+      setRealAddress(`${currentWard.name}, Mehsana ${currentWard.pinCode || '384001'}`);
+    }
   };
 
   if (!isOpen) return null;
@@ -126,8 +149,6 @@ export const ReportProblemSheet: React.FC<ReportProblemSheetProps> = ({
       return;
     }
 
-    // STRICT REQUIREMENT: Always prompt for OTP verification on every submission!
-    // Never bypass OTP, never remember phone number from previous submissions.
     setIsOtpOpen(true);
   };
 
@@ -139,11 +160,11 @@ export const ReportProblemSheet: React.FC<ReportProblemSheetProps> = ({
     const ticketId = GeoService.generateTicketId();
     const resolvedWard = detectedWard || GeoService.findWardByLocation(capturedLocation) || currentWard;
 
-    // Civic location formatted address
+    const coordsStr = `${capturedLocation.lat.toFixed(5)}° N, ${capturedLocation.lng.toFixed(5)}° E`;
     const locationName = realAddress || resolvedWard.name;
     const formattedAddress = description.trim()
-      ? `${locationName} (${description.trim()})`
-      : locationName;
+      ? `${locationName} (${description.trim()}) • GPS: ${coordsStr}`
+      : `${locationName} • GPS: ${coordsStr}`;
 
     const newComplaint: Complaint = {
       id: 'cmp_' + Date.now().toString(36),
@@ -167,12 +188,10 @@ export const ReportProblemSheet: React.FC<ReportProblemSheetProps> = ({
       slaDeadline: new Date(Date.now() + 24 * 3600 * 1000).toISOString(),
     };
 
-    // Save complaint locally
     StorageService.saveComplaint(newComplaint);
     onComplaintCreated(newComplaint);
     setCreatedComplaint(newComplaint);
 
-    // Celebratory confetti
     confetti({
       particleCount: 80,
       spread: 60,
@@ -242,7 +261,6 @@ export const ReportProblemSheet: React.FC<ReportProblemSheetProps> = ({
               </div>
             </div>
 
-            {/* If 'Other': Allow exact issue title */}
             {category === 'other' && (
               <div>
                 <label className="block text-xs font-bold text-[#14201A] uppercase tracking-wider mb-2">
@@ -258,15 +276,15 @@ export const ReportProblemSheet: React.FC<ReportProblemSheetProps> = ({
               </div>
             )}
 
-            {/* 2. AUTO-DETECTED GPS COORDINATES (Strictly Locked / Read-Only) */}
+            {/* 2. AUTO-DETECTED EXACT GPS COORDINATES (Locked / Read-Only) */}
             <div className="flex flex-col gap-1.5">
               <div className="flex items-center justify-between">
                 <label className="text-xs font-bold text-[#14201A] uppercase tracking-wider flex items-center gap-1.5">
                   <Lock className="w-3.5 h-3.5 text-[#1B7A3F]" />
                   <span>
                     {lang === 'gu'
-                      ? 'ચકાસાયેલ વોર્ડ લોકેશન (લૉક કરેલ)'
-                      : 'Verified Ward Location (Locked / Read-Only)'}
+                      ? 'ઓટો-ડિટેક્ટેડ GPS કોઓર્ડિનેટ્સ (લૉક)'
+                      : 'Auto-Detected GPS Coordinates (Locked)'}
                   </span>
                 </label>
                 <button
@@ -276,11 +294,10 @@ export const ReportProblemSheet: React.FC<ReportProblemSheetProps> = ({
                   className="text-[11px] font-semibold text-[#1B7A3F] hover:underline flex items-center gap-1 active:scale-95 transition disabled:opacity-50"
                 >
                   <RefreshCw className={`w-3 h-3 ${gpsStatus === 'detecting' ? 'animate-spin text-[#1B7A3F]' : ''}`} />
-                  <span>{lang === 'gu' ? 'લોકેશન રિફ્રેશ' : 'Refresh Location'}</span>
+                  <span>{lang === 'gu' ? 'GPS રિફ્રેશ' : 'Refresh GPS'}</span>
                 </button>
               </div>
 
-              {/* Auto-detected locked coordinate badge */}
               <div className="p-3.5 rounded-[22px] bg-[#EAF2E7]/80 border-2 border-[#1B7A3F]/30 shadow-inner flex flex-col gap-2 relative">
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex items-center gap-2.5">
@@ -289,8 +306,10 @@ export const ReportProblemSheet: React.FC<ReportProblemSheetProps> = ({
                     </div>
                     <div>
                       <div className="flex items-center gap-1.5">
-                        <span className="text-xs font-bold text-[#14201A]">
-                          {lang === 'gu' ? detectedWard.nameGu : detectedWard.name} • {detectedWard.code}
+                        <span className="text-xs font-mono font-bold text-[#14201A]">
+                          {capturedLocation
+                            ? `${capturedLocation.lat.toFixed(5)}° N, ${capturedLocation.lng.toFixed(5)}° E`
+                            : (lang === 'gu' ? 'GPS શોધાઈ રહ્યું છે...' : 'Acquiring GPS...')}
                         </span>
                         <span className="px-2 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-[#1B7A3F] text-white flex items-center gap-0.5 shadow-xs">
                           <Lock className="w-2.5 h-2.5" />
@@ -309,22 +328,20 @@ export const ReportProblemSheet: React.FC<ReportProblemSheetProps> = ({
                     </div>
                   </div>
 
-                  {/* High Accuracy Status Pill */}
                   <div className="shrink-0 text-right">
                     <span className="inline-flex items-center gap-1 text-[10px] font-bold text-[#1B7A3F] bg-white px-2 py-0.5 rounded-full border border-[#DCE5D9] shadow-xs">
                       <span className="w-1.5 h-1.5 rounded-full bg-[#1B7A3F] animate-pulse"></span>
-                      {gpsAccuracy ? `±${gpsAccuracy}m` : 'Panchmahal Ward Area'}
+                      {gpsAccuracy ? `±${gpsAccuracy}m` : 'Mehsana GPS'}
                     </span>
                   </div>
                 </div>
 
-                {/* Fraud Prevention Disclaimer Banner */}
                 <div className="pt-2 border-t border-[#1B7A3F]/15 flex items-start gap-1.5 text-[10px] text-[#4A5D50] leading-snug">
                   <ShieldCheck className="w-3.5 h-3.5 text-[#1B7A3F] shrink-0 mt-0.5" />
                   <span>
                     {lang === 'gu'
-                      ? 'લોકેશન ચકાસણી: ચોક્કસ નગરપાલિકા રૂટિંગ માટે આ લોકેશન તમારા વર્તમાન GPS સાથે લૉક છે.'
-                      : 'Location Verification: Location and ward routing are locked to Panchmahal municipal boundary.'}
+                      ? 'લોકેશન ચકાસણી: ચોક્કસ નગરપાલિકા રૂટિંગ માટે આ કોઓર્ડિનેટ્સ તમારા વર્તમાન GPS સાથે લૉક છે.'
+                      : 'Location Verification: Exact GPS coordinates are locked to your live device telemetry for municipal dispatch.'}
                   </span>
                 </div>
               </div>
@@ -345,8 +362,8 @@ export const ReportProblemSheet: React.FC<ReportProblemSheetProps> = ({
                 onChange={e => setDescription(e.target.value)}
                 placeholder={
                   lang === 'gu'
-                    ? 'દા.ત. પાણીની ટાંકી પાસે, મેડિકલ સ્ટોર પાછળ, શેરી નં. ૩ (જીપીએસ કોઓર્ડિનેટ્સ આપમેળે લૉક રહેશે)...'
-                    : 'E.g. Near overhead tank, behind medical store, Street #3 (Coordinates remain locked above)...'
+                    ? 'દા.ત. પાણીની ટાંકી પાસે, મેડિકલ સ્ટોર પાછળ, શેરી નં. ૩...'
+                    : 'E.g. Near overhead tank, behind medical store, Street #3...'
                 }
                 rows={2}
                 className="w-full p-3.5 rounded-[18px] bg-white border-2 border-[#74897A] focus:border-[#1B7A3F] focus:outline-none text-xs text-[#14201A] placeholder:text-[#566259]"
@@ -393,7 +410,6 @@ export const ReportProblemSheet: React.FC<ReportProblemSheetProps> = ({
               )}
             </div>
 
-            {/* Error Message */}
             {error && (
               <div className="p-3 bg-[#FFEBD9] text-[#B34A0B] rounded-xl text-xs font-semibold flex items-center gap-2">
                 <AlertCircle className="w-4 h-4 shrink-0" />
@@ -401,17 +417,15 @@ export const ReportProblemSheet: React.FC<ReportProblemSheetProps> = ({
               </div>
             )}
 
-            {/* Anti-fraud reassurance */}
             <div className="p-3 bg-[#E4F1DF] rounded-2xl flex items-center gap-2 text-xs text-[#1B7A3F]">
               <ShieldCheck className="w-4 h-4 shrink-0" />
               <span>
                 {lang === 'gu'
-                  ? 'ફરિયાદ સીધી પંચમહાલ એડમિન પોર્ટલ અને વોર્ડ સ્ટાફને મોકલાશે.'
-                  : 'Tickets route directly to the Municipal Administrative Dashboard.'}
+                  ? 'ફરિયાદ સીધી મહેસાણા નગરપાલિકા એડમિન પોર્ટલ અને વોર્ડ સ્ટાફને મોકલાશે.'
+                  : 'Tickets route directly to the Mehsana Municipal Administrative Dashboard.'}
               </span>
             </div>
 
-            {/* Submit Pill CTA */}
             <button
               onClick={handleInitialSubmit}
               disabled={isSubmitting}
@@ -424,7 +438,6 @@ export const ReportProblemSheet: React.FC<ReportProblemSheetProps> = ({
         </div>
       </div>
 
-      {/* Live Camera Viewfinder Modal */}
       <CameraModal
         isOpen={isCameraOpen}
         onClose={() => setIsCameraOpen(false)}
@@ -433,7 +446,6 @@ export const ReportProblemSheet: React.FC<ReportProblemSheetProps> = ({
         initialCoords={capturedLocation}
       />
 
-      {/* Mandatory Phone OTP Verification Modal on Every Single Submission */}
       <OtpModal
         isOpen={isOtpOpen}
         onClose={() => setIsOtpOpen(false)}
@@ -441,7 +453,6 @@ export const ReportProblemSheet: React.FC<ReportProblemSheetProps> = ({
         lang={lang}
       />
 
-      {/* Official In-App Complaint Success Modal */}
       <ComplaintSuccessModal
         isOpen={isSuccessModalOpen}
         complaint={createdComplaint}
@@ -451,9 +462,10 @@ export const ReportProblemSheet: React.FC<ReportProblemSheetProps> = ({
         }}
         onViewComplaints={() => {
           setIsSuccessModalOpen(false);
-          onClose();
           if (onViewComplaints) {
             onViewComplaints();
+          } else {
+            onClose();
           }
         }}
         lang={lang}

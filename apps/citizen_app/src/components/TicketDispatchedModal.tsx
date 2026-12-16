@@ -126,7 +126,7 @@ export const TicketDispatchedModal: React.FC<TicketDispatchedModalProps> = ({
               </span>
               <span className="text-xs font-bold text-[#14201A] mt-0.5 flex items-center gap-1 truncate">
                 <MapPin className="w-3.5 h-3.5 text-[#74897A] shrink-0" />
-                <span className="truncate">{complaint.address || 'Godhra'}</span>
+                <span className="truncate">{complaint.address || 'Mehsana'}</span>
               </span>
             </div>
 

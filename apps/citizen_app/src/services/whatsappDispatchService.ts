@@ -29,8 +29,8 @@ export class WhatsAppDispatchService {
     });
 
     return (
-`*🏛️ પંચમહાલ જિલ્લા સ્વચ્છતા સમિતિ - ગોધરા*
-*Panchmahal District Sanitation Grievance Redressal*
+`*🏛️ મહેસાણા નગરપાલિકા સ્વચ્છતા સમિતિ - મહેસાણા*
+*Mehsana Municipal Sanitation Grievance Redressal*
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 ✅ *અધિકૃત ફરિયાદ સ્વીકૃતિ રસીદ*
 *Official Grievance Receipt*
@@ -41,21 +41,23 @@ export class WhatsAppDispatchService {
 ⚠️ *સમસ્યા / Issue Category:*
 • 🇬🇺 ${catGu}
 • 🇬🇧 ${catEn}
-${complaint.description ? `📝 *વિગત / Description:* ${complaint.description}\n` : ''}📍 *વિસ્તાર / Address:* ${complaint.address || 'Godhra, Panchmahal'}
+${complaint.description ? `📝 *વિગત / Description:* ${complaint.description}\n` : ''}📍 *વિસ્તાર / Address:* ${complaint.address || 'Mehsana, Gujarat'}
+🗺️ *જીપીએસ લોકેશન / GPS:* ${complaint.location.lat.toFixed(5)}, ${complaint.location.lng.toFixed(5)}
+🌐 *ગૂગલ મેપ લિંક / Map:* https://www.google.com/maps?q=${complaint.location.lat},${complaint.location.lng}
 🕒 *તારીખ / Date & Time:* ${dateFormatted}
 
 👨‍💼 *સોંપાયેલ વોર્ડ અધિકારી / Assigned Officer:*
 • નામ / Name: ${complaint.assignedName || 'Ward Sanitation Inspector'}
-• ફોન / Phone: ${complaint.assignedPhone || '02672-242000'}
+• ફોન / Phone: ${complaint.assignedPhone || '02762-222200'}
 
 ⏱️ *નિરાકરણ સમય મર્યાદા (SLA): ૨૪ કલાક / 24 Hours*
-_જો ૨૪ કલાકમાં ફરિયાદનો ઉકેલ ન આવે તો આપોઆપ મુખ્ય અધિકારી (Chief Officer) અને DDO પંચમહાલને એસ્કેલેટ થશે._
-_Auto-escalates to Chief Officer & DDO if unresolved within 24h._
+_જો ૨૪ કલાકમાં ફરિયાદનો ઉકેલ ન આવે તો આપોઆપ મુખ્ય અધિકારી (Chief Officer) અને DDO મહેસાણાને એસ્કેલેટ થશે._
+_Auto-escalates to Chief Officer & DDO Mehsana if unresolved within 24h._
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 🔍 *લાઈવ ટ્રેકિંગ / Track Status Online:*
 ${trackUrl}
 
-🤖 _Safaai Saathi Automated Sanitation Bot (Godhra Municipality)_`
+🤖 _Safaai Saathi Automated Sanitation Bot (Mehsana Nagarpalika)_`
     );
   }
 

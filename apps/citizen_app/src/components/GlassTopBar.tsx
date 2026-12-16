@@ -104,7 +104,7 @@ export const GlassTopBar: React.FC<GlassTopBarProps> = ({
                 {citizenAddress || (lang === 'gu' ? ward.nameGu : ward.name)}
               </h2>
               <p className="text-[10px] text-[#566259] font-medium truncate">
-                Godhra • Panchmahal District
+                Mehsana Nagarpalika • Gujarat
               </p>
             </div>
           </button>
@@ -152,7 +152,7 @@ export const GlassTopBar: React.FC<GlassTopBarProps> = ({
                     {lang === 'gu' ? 'સફાઈ સાથી ડાઉનલોડ' : 'Download Safaai Saathi'}
                   </h3>
                   <p className="text-[10px] text-[#566259] dark:text-[#9DB0A2]">
-                    Panchmahal Godhra Citizen App
+                    Mehsana Nagarpalika Citizen App
                   </p>
                 </div>
               </div>

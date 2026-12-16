@@ -1,69 +1,35 @@
 import { StorageService } from './storageService';
-
 import { Ward, Van } from '../types';
-
 import { SEED_WARDS, SEED_VANS } from '../core/seedData';
-
 import { CONSTANTS } from '../core/constants';
 import { DEMO_VANS } from '../demo/demoData';
+import mehsanaMockData from '../data/mehsana_mock_data.json';
 
 const IS_DEMO = import.meta.env.VITE_DEMO_MODE === 'true';
 
-
-
 export interface LocationCoords {
-
   lat: number;
-
   lng: number;
-
 }
 
-
-
 export class GeoService {
-
   /**
-
    * Calculates Haversine distance between two coordinates in meters
-
    */
-
   static getDistanceMeters(p1: LocationCoords, p2: LocationCoords): number {
-
     const R = 6371e3; // Earth radius in meters
-
     const phi1 = (p1.lat * Math.PI) / 180;
-
     const phi2 = (p2.lat * Math.PI) / 180;
-
     const deltaPhi = ((p2.lat - p1.lat) * Math.PI) / 180;
-
     const deltaLambda = ((p2.lng - p1.lng) * Math.PI) / 180;
 
-
-
     const a =
-
       Math.sin(deltaPhi / 2) * Math.sin(deltaPhi / 2) +
-
       Math.cos(phi1) * Math.cos(phi2) * Math.sin(deltaLambda / 2) * Math.sin(deltaLambda / 2);
-
     const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
 
-
-
     return R * c;
-
   }
-
-
-
-  /**
-
-   * Matches coordinates to the closest ward whose center is within radiusM
-
-   */
 
   /**
    * Checks if a GPS coordinate is inside a polygon boundary (Ray Casting algorithm)
@@ -77,7 +43,7 @@ export class GeoService {
       const yi = polygon[i][1];
       const xj = polygon[j][0];
       const yj = polygon[j][1];
-      const intersect = ((yi > y) !== (yj > y)) && (x < ((xj - xi) * (y - yi)) / (yj - yi) + xi);
+      const intersect = yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi;
       if (intersect) inside = !inside;
     }
     return inside;
@@ -85,13 +51,12 @@ export class GeoService {
 
   /**
    * Matches coordinates to the exact ward polygon boundary.
-   * Falls back to nearest centroid if point is outside all polygons.
+   * Falls back to nearest ward centroid if point is outside all polygons.
    */
   static findWardByLocation(
     location: LocationCoords,
     wards: Ward[] = typeof window !== 'undefined' ? StorageService.getWards() : SEED_WARDS
   ): Ward | null {
-    // 1. Check exact polygon containment first
     for (const ward of wards) {
       if (ward.polygon && ward.polygon.length >= 3) {
         if (this.isPointInPolygon(location, ward.polygon)) {
@@ -100,10 +65,8 @@ export class GeoService {
       }
     }
 
-    // 2. Fallback to nearest ward center
     let closestWard: Ward | null = null;
     let minDistance = Infinity;
-
     for (const ward of wards) {
       const dist = this.getDistanceMeters(location, ward.center);
       if (dist < minDistance) {
@@ -111,345 +74,139 @@ export class GeoService {
         closestWard = ward;
       }
     }
-
     return closestWard;
   }
 
-
-
   /**
-
    * Reverse geocodes coordinates to a real-world human-readable street/locality address.
-
-   * Uses OpenStreetMap Nominatim with fast fallback to BigDataCloud reverse geocoder.
-
    */
-
   static async reverseGeocode(location: LocationCoords): Promise<string | null> {
-
     const lat = location.lat;
-
     const lng = location.lng;
 
-
-
-    // 1. Try OpenStreetMap Nominatim
-
+    // 1. OpenStreetMap Nominatim
     try {
-
       const controller = new AbortController();
-
       const timeoutId = setTimeout(() => controller.abort(), 4500);
-
       const url = `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lng}`;
-
       const res = await fetch(url, {
-
         headers: { 'User-Agent': 'SafaaiSaathiPWA/1.0' },
-
         signal: controller.signal,
-
       });
-
       clearTimeout(timeoutId);
 
       if (res.ok) {
-
         const data = await res.json();
-
         const addr = data.address || {};
-
         const road = addr.road || addr.pedestrian || addr.suburb || addr.neighbourhood;
-
         const area = addr.suburb || addr.neighbourhood || addr.residential;
-
         const city = addr.city || addr.town || addr.village || addr.county;
-
         const state = addr.state;
 
-
-
         const parts = [road, area, city, state].filter(Boolean);
-
         const cleanParts = parts.filter((item, pos, ary) => !pos || item !== ary[pos - 1]);
 
         if (cleanParts.length >= 2) {
-
           return cleanParts.join(', ');
-
         }
-
         if (data.display_name) {
-
           const split = data.display_name.split(',');
-
           return split.slice(0, 3).map((s: string) => s.trim()).join(', ');
-
         }
-
       }
+    } catch {}
 
-    } catch {
-
-      // Nominatim failed or timed out; try fallback
-
-    }
-
-
-
-    // 2. Fallback to BigDataCloud client-side reverse geocoder
-
+    // 2. Fallback to BigDataCloud reverse geocoder
     try {
-
       const controller = new AbortController();
-
       const timeoutId = setTimeout(() => controller.abort(), 3500);
-
       const url = `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lng}&localityLanguage=en`;
-
       const res = await fetch(url, { signal: controller.signal });
-
       clearTimeout(timeoutId);
 
       if (res.ok) {
-
         const data = await res.json();
-
         const parts = [
-
           data.locality || data.localityInfo?.administrative?.[3]?.name,
-
           data.city || data.localityInfo?.administrative?.[2]?.name,
-
-          data.principalSubdivision
-
+          data.principalSubdivision,
         ].filter(Boolean);
 
         if (parts.length > 0) {
-
           return parts.join(', ');
-
         }
-
       }
-
-    } catch {
-
-      // Offline fallback
-
-    }
-
-
+    } catch {}
 
     return null;
-
   }
 
-
-
   /**
-
-   * Calculates ETA in minutes based on distance and average van speed (15 km/h)
-
+   * Calculates ETA in minutes based on distance and average van speed
    */
-
   static calculateEtaMinutes(distanceMeters: number, _speedKmph = CONSTANTS.AVG_VAN_SPEED_KMPH): number {
-
     if (distanceMeters <= 250) return 0;
-
-    // Calculate realistic urban ETA (capped reasonably to 12 minutes within municipal ward boundaries)
-
     const minutes = Math.round(distanceMeters / 250);
-
     return Math.min(12, Math.max(1, minutes));
-
   }
-
-
 
   /**
-
-   * Generates a ticket ID per PRD 0.1 format: PMH-YYYYMMDD-NNNN
-
+   * Generates a Mehsana ticket ID: MHS-YYYYMMDD-NNNN
    */
-
   static generateTicketId(): string {
-
     const d = new Date();
-
     const yyyy = d.getFullYear();
-
     const mm = String(d.getMonth() + 1).padStart(2, '0');
-
     const dd = String(d.getDate()).padStart(2, '0');
-
     const randomDigits = Math.floor(1000 + Math.random() * 9000);
-
-    return `PMH-${yyyy}${mm}${dd}-${randomDigits}`;
-
+    return `MHS-${yyyy}${mm}${dd}-${randomDigits}`;
   }
-
 }
 
+// Synchronized Mehsana waypoints from mehsana_mock_data.json
+const ROUTE_01_WAYPOINTS: LocationCoords[] = mehsanaMockData.routes[0].waypoints.map(wp => ({
+  lat: wp.lat,
+  lng: wp.lng,
+}));
 
-
-// 1. Van 1 (Route North: Wards 1, 2, 3 - Polan Bazar, Station Road, Civil Hospital)
-
-const NORTH_WAYPOINTS: LocationCoords[] = [
-
-  { lat: 22.7758, lng: 73.6149 }, // Ward 1 Center
-
-  { lat: 22.7745, lng: 73.6160 },
-
-  { lat: 22.7728, lng: 73.6185 },
-
-  { lat: 22.7712, lng: 73.6198 }, // Ward 2 Center
-
-  { lat: 22.7735, lng: 73.6215 },
-
-  { lat: 22.7765, lng: 73.6240 },
-
-  { lat: 22.7801, lng: 73.6264 }, // Ward 3 Center
-
-  { lat: 22.7780, lng: 73.6210 },
-
-  { lat: 22.7765, lng: 73.6170 },
-
-];
-
-
-
-// 2. Van 2 (Route South: Wards 4, 5 - Vavdi Road, Bamroli, Lunawada Road)
-
-const SOUTH_WAYPOINTS: LocationCoords[] = [
-
-  { lat: 22.7680, lng: 73.6080 }, // Ward 4 Center
-
-  { lat: 22.7710, lng: 73.6070 },
-
-  { lat: 22.7750, lng: 73.6060 },
-
-  { lat: 22.7800, lng: 73.6055 },
-
-  { lat: 22.7850, lng: 73.6050 }, // Ward 5 Center
-
-  { lat: 22.7810, lng: 73.6065 },
-
-  { lat: 22.7730, lng: 73.6075 },
-
-];
-
-
-
-// 3. Van 3 (Route Rural: Bhamaiya & Tuwa Gram Panchayats)
-
-const RURAL_WAYPOINTS: LocationCoords[] = [
-
-  { lat: 22.7550, lng: 73.6300 }, // Bhamaiya Center
-
-  { lat: 22.7580, lng: 73.6250 },
-
-  { lat: 22.7620, lng: 73.5850 }, // Vavdi Center & Highway Cluster
-
-  { lat: 22.7750, lng: 73.5750 },
-
-  { lat: 22.7980, lng: 73.5500 }, // Tuwa Center & Hot Springs
-
-  { lat: 22.7800, lng: 73.5800 },
-
-  { lat: 22.7650, lng: 73.6000 },
-
-];
-
-
-
-const DEMO_WAYPOINTS: LocationCoords[] = [
-  { lat: 22.7850, lng: 73.6100 },  // W01 Vohrawad
-  { lat: 22.7830, lng: 73.6135 },
-  { lat: 22.7820, lng: 73.6170 },  // W02 Raipur
-  { lat: 22.7790, lng: 73.6230 },  // W03 Bhadrapura
-  { lat: 22.7760, lng: 73.6110 },  // W04 Sigra
-  { lat: 22.7770, lng: 73.6135 },
-];
+const ROUTE_02_WAYPOINTS: LocationCoords[] = mehsanaMockData.routes[1].waypoints.map(wp => ({
+  lat: wp.lat,
+  lng: wp.lng,
+}));
 
 export class VanSimulationEngine {
-
-  private static northIndex = 0;
-
-  private static southIndex = 0;
-
-  private static ruralIndex = 0;
-  private static demoIndex = 5;
+  private static route1Index = 6; // Near Pilaji Ganj / Visnagar Link Road (W03)
+  private static route2Index = 0;
+  private static tickCount = 0;
 
   private static listeners: ((vans: Van[]) => void)[] = [];
-
   private static arrivalAlertListeners: ((wardId: string, van: Van) => void)[] = [];
-
   private static dutyCompletedListeners: ((wardId: string, van: Van) => void)[] = [];
+  private static vanPassedListeners: ((wardId: string, van: Van) => void)[] = [];
 
   private static alertedWards = new Set<string>();
-
   private static completedWards = new Set<string>();
-
+  private static passedWards = new Set<string>();
   private static prevDistances = new Map<string, number>();
-
   private static hasTickedOnce = false;
-
   private static timer: any = null;
 
-
-
   static startSimulation(intervalMs = 4000): void {
-
     if (this.timer) return;
 
-
-
     this.timer = setInterval(() => {
-      let updatedVans: Van[];
+      this.tickCount += 1;
+      this.route1Index = (this.route1Index + 1) % ROUTE_01_WAYPOINTS.length;
+      this.route2Index = (this.route2Index + 1) % ROUTE_02_WAYPOINTS.length;
 
-      if (IS_DEMO) {
-        this.demoIndex = (this.demoIndex + 1) % DEMO_WAYPOINTS.length;
-        const pDemo = DEMO_WAYPOINTS[this.demoIndex];
+      const pRoute1 = ROUTE_01_WAYPOINTS[this.route1Index];
+      const pRoute2 = ROUTE_02_WAYPOINTS[this.route2Index];
 
-        updatedVans = DEMO_VANS.map((v, idx) => {
-          if (idx === 0) {
-            return {
-              ...v,
-              status: 'on_shift' as const,
-              lastLocation: {
-                lat: pDemo.lat,
-                lng: pDemo.lng,
-                updatedAt: new Date().toISOString(),
-                speedKmph: 18,
-              },
-              batteryPct: Math.max(20, (v.batteryPct ?? 80) - (Math.random() > 0.8 ? 1 : 0)),
-            };
-          }
-          return {
-            ...v,
-            status: 'on_shift' as const,
-            lastLocation: {
-              ...v.lastLocation,
-              updatedAt: new Date().toISOString(),
-            },
-          };
-        });
-      } else {
-        this.northIndex = (this.northIndex + 1) % NORTH_WAYPOINTS.length;
-        this.southIndex = (this.southIndex + 1) % SOUTH_WAYPOINTS.length;
-        this.ruralIndex = (this.ruralIndex + 1) % RURAL_WAYPOINTS.length;
+      const sourceVans = IS_DEMO ? DEMO_VANS : SEED_VANS;
 
-        const pNorth = NORTH_WAYPOINTS[this.northIndex];
-        const pSouth = SOUTH_WAYPOINTS[this.southIndex];
-        const pRural = RURAL_WAYPOINTS[this.ruralIndex];
-
-        // Update single van
-        updatedVans = SEED_VANS.map(v => {
-          let p = pNorth;
-          if (v.routeId === 'route_godhra_south') p = pSouth;
-          if (v.routeId === 'route_panchmahal_rural') p = pRural;
-
+      const updatedVans: Van[] = sourceVans.map((v, idx) => {
+        const p = v.routeId === 'RT-MHS-02' ? pRoute2 : pRoute1;
+        if (idx === 0 || !IS_DEMO) {
           return {
             ...v,
             status: 'on_shift' as const,
@@ -457,236 +214,147 @@ export class VanSimulationEngine {
               lat: p.lat,
               lng: p.lng,
               updatedAt: new Date().toISOString(),
-              speedKmph: 15 + Math.floor(Math.random() * 5),
+              speedKmph: 16 + Math.floor(Math.random() * 4),
             },
-            batteryPct: Math.max(20, (v.batteryPct ?? 80) - (Math.random() > 0.8 ? 1 : 0)),
+            batteryPct: Math.max(20, (v.batteryPct ?? 84) - (Math.random() > 0.85 ? 1 : 0)),
           };
-        });
-      }
+        }
+        return {
+          ...v,
+          status: 'on_shift' as const,
+          lastLocation: {
+            ...v.lastLocation,
+            updatedAt: new Date().toISOString(),
+          },
+        };
+      });
 
-      // Check arrival strictly when van ACTUALLY enters the ward area from outside
-      const activeWards = IS_DEMO
-        ? (typeof window !== 'undefined' ? StorageService.getWards() : SEED_WARDS)
-        : SEED_WARDS;
+      const activeWards = typeof window !== 'undefined' ? StorageService.getWards() : SEED_WARDS;
 
       for (const v of updatedVans) {
         for (const ward of activeWards) {
-          if (ward.routeId === v.routeId) {
-            const dist = GeoService.getDistanceMeters(v.lastLocation, ward.center);
-            const distKey = `${v.id}_${ward.id}`;
-            const prevDist = this.prevDistances.get(distKey);
-            this.prevDistances.set(distKey, dist);
+          const dist = GeoService.getDistanceMeters(v.lastLocation, ward.center);
+          const distKey = `${v.id}_${ward.id}`;
+          const prevDist = this.prevDistances.get(distKey);
+          this.prevDistances.set(distKey, dist);
 
-            const isDutyDone = this.isWardDutyOver(ward.id);
-            const alreadyAlerted =
-              this.alertedWards.has(ward.id) ||
-              (typeof window !== 'undefined' && StorageService.hasAlertedArrivalToday(ward.id));
+          const isDutyDone = this.isWardDutyOver(ward.id);
+          const alreadyAlerted =
+            this.alertedWards.has(ward.id) ||
+            (typeof window !== 'undefined' && StorageService.hasAlertedArrivalToday(ward.id));
 
-            if (this.hasTickedOnce && !isDutyDone && !alreadyAlerted) {
-              const enteredFromOutside = IS_DEMO
-                ? (prevDist !== undefined && prevDist > 120 && dist <= 100)
-                : (prevDist !== undefined && prevDist > 400 && dist <= 380);
-
-              if (enteredFromOutside) {
-                this.alertedWards.add(ward.id);
-                if (typeof window !== 'undefined') {
-                  StorageService.setAlertedArrivalToday(ward.id);
-                }
-                this.notifyArrival(ward.id, v);
+          if (this.hasTickedOnce && !isDutyDone && !alreadyAlerted && ward.routeId === v.routeId) {
+            const enteredFromOutside = prevDist !== undefined && prevDist > 450 && dist <= 450;
+            if (enteredFromOutside) {
+              this.alertedWards.add(ward.id);
+              if (typeof window !== 'undefined') {
+                StorageService.setAlertedArrivalToday(ward.id);
               }
+              this.notifyArrival(ward.id, v);
             }
+          }
+
+          // Detect when van passes ward center / user zone and moves past (or after 3 ticks in demo pass)
+          const hasPassedPreviously = this.passedWards.has(ward.id);
+          const justPassedZone =
+            this.hasTickedOnce &&
+            !hasPassedPreviously &&
+            ((prevDist !== undefined && prevDist <= 450 && dist > 450) || (IS_DEMO && this.tickCount >= 4));
+
+          if (justPassedZone) {
+            this.passedWards.add(ward.id);
+            this.notifyVanPassed(ward.id, v);
           }
         }
       }
 
       this.hasTickedOnce = true;
-
-      if (IS_DEMO) {
-        // In demo mode, disable automatic duty completion (presenter controls the flow)
-        this.listeners.forEach(fn => fn(updatedVans));
-        return;
-      }
-
-      // Check for ward duty completion transitions (only after van has finished serving ward)
-      const vanNorth = updatedVans.find(v => v.routeId === 'route_godhra_north') || updatedVans[0];
-      if (this.northIndex >= 3 && !this.isWardDutyOver('ward_godhra_01')) {
-        this.markWardDutyCompleted('ward_godhra_01', vanNorth);
-      }
-      if (this.northIndex >= 6 && !this.isWardDutyOver('ward_godhra_02')) {
-        this.markWardDutyCompleted('ward_godhra_02', vanNorth);
-      }
-      if (this.northIndex >= 8 && !this.isWardDutyOver('ward_godhra_03')) {
-        this.markWardDutyCompleted('ward_godhra_03', vanNorth);
-      }
-
-      const vanSouth = updatedVans.find(v => v.routeId === 'route_godhra_south') || updatedVans[1];
-      if (this.southIndex >= 4 && !this.isWardDutyOver('ward_godhra_04')) {
-        this.markWardDutyCompleted('ward_godhra_04', vanSouth);
-      }
-      if (this.southIndex >= 6 && !this.isWardDutyOver('ward_godhra_05')) {
-        this.markWardDutyCompleted('ward_godhra_05', vanSouth);
-      }
-
-      const vanRural = updatedVans.find(v => v.routeId === 'route_panchmahal_rural') || updatedVans[2];
-      if (this.ruralIndex >= 2 && !this.isWardDutyOver('ward_rural_bhamaiya')) {
-        this.markWardDutyCompleted('ward_rural_bhamaiya', vanRural);
-      }
-      if (this.ruralIndex >= 4 && !this.isWardDutyOver('ward_rural_vavdi')) {
-        this.markWardDutyCompleted('ward_rural_vavdi', vanRural);
-      }
-      if (this.ruralIndex >= 6 && !this.isWardDutyOver('ward_rural_tuwa')) {
-        this.markWardDutyCompleted('ward_rural_tuwa', vanRural);
-      }
-
       this.listeners.forEach(fn => fn(updatedVans));
     }, intervalMs);
-
   }
-
-
 
   static stopSimulation(): void {
-
     if (this.timer) {
-
       clearInterval(this.timer);
-
       this.timer = null;
-
     }
-
   }
-
-
 
   static onVansUpdate(fn: (vans: Van[]) => void): () => void {
-
     this.listeners.push(fn);
-    if (IS_DEMO) {
-      fn(DEMO_VANS);
-    }
-
+    fn(IS_DEMO ? DEMO_VANS : SEED_VANS);
     return () => {
-
       this.listeners = this.listeners.filter(l => l !== fn);
-
     };
-
   }
-
-
 
   static onArrivalAlert(fn: (wardId: string, van: Van) => void): () => void {
-
     this.arrivalAlertListeners.push(fn);
-
     return () => {
-
       this.arrivalAlertListeners = this.arrivalAlertListeners.filter(l => l !== fn);
-
     };
-
   }
-
-
 
   static onDutyCompleted(fn: (wardId: string, van: Van) => void): () => void {
-
     this.dutyCompletedListeners.push(fn);
-
     return () => {
-
       this.dutyCompletedListeners = this.dutyCompletedListeners.filter(l => l !== fn);
-
     };
-
   }
 
-
+  static onVanPassedUser(fn: (wardId: string, van: Van) => void): () => void {
+    this.vanPassedListeners.push(fn);
+    return () => {
+      this.vanPassedListeners = this.vanPassedListeners.filter(l => l !== fn);
+    };
+  }
 
   static isWardDutyOver(wardId: string): boolean {
-
     if (typeof window !== 'undefined' && StorageService.isWardDutyOver(wardId)) {
-
       return true;
-
     }
-
     return this.completedWards.has(wardId);
-
   }
-
-
 
   static markWardDutyCompleted(wardId: string, van?: Van): void {
-
     if (this.completedWards.has(wardId)) return;
-
     this.completedWards.add(wardId);
-
     if (typeof window !== 'undefined') {
-
       StorageService.setWardDutyOver(wardId, true);
-
     }
-
-    const resolvedVan = van || SEED_VANS.find(v => {
-
-      const ward = SEED_WARDS.find(w => w.id === wardId);
-
-      return ward && v.routeId === ward.routeId;
-
-    }) || SEED_VANS[0];
-
+    const resolvedVan =
+      van ||
+      SEED_VANS.find(v => {
+        const ward = SEED_WARDS.find(w => w.id === wardId);
+        return ward && v.routeId === ward.routeId;
+      }) ||
+      SEED_VANS[0];
     this.notifyDutyCompleted(wardId, resolvedVan);
-
   }
-
-
 
   static resetArrivalAlert(wardId: string): void {
-
     this.alertedWards.delete(wardId);
-
     if (typeof window !== 'undefined') {
-
       StorageService.resetAlertedArrivalToday(wardId);
-
     }
-
   }
-
-
 
   static resetWardDuty(wardId: string): void {
-
     this.completedWards.delete(wardId);
-
     if (typeof window !== 'undefined') {
-
       StorageService.resetWardDutyOver(wardId);
-
     }
-
   }
-
-
 
   private static notifyDutyCompleted(wardId: string, van: Van): void {
-
     this.dutyCompletedListeners.forEach(fn => fn(wardId, van));
-
   }
-
-
 
   private static notifyArrival(wardId: string, van: Van): void {
-
-    // Deliver notification event to listeners cleanly without loud harsh synthetic oscillator tones
-
     this.arrivalAlertListeners.forEach(fn => fn(wardId, van));
-
   }
 
+  private static notifyVanPassed(wardId: string, van: Van): void {
+    this.vanPassedListeners.forEach(fn => fn(wardId, van));
+  }
 }
-

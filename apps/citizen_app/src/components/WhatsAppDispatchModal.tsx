@@ -34,23 +34,25 @@ export const generateBilingualWhatsAppMessage = (complaint: Complaint): string =
   });
 
   return (
-`*🌱 પંચમહાલ ગોધરા સ્વચ્છતા સાથી - અધિકૃત ફરિયાદ ટિકિટ*
-*Panchmahal Godhra Sanitation Grievance Ticket*
+`*🌱 મહેસાણા નગરપાલિકા સ્વચ્છતા સાથી - અધિકૃત ફરિયાદ ટિકિટ*
+*Mehsana Municipal Sanitation Grievance Ticket*
 ━━━━━━━━━━━━━━━━━━━━━
 📋 *ટિકિટ ક્રમાંક / Ticket ID:* ${complaint.ticketId}
 📌 *સ્થિતિ / Status:* નોંધાયેલ / RECEIVED (Admin Portal Notified)
 ⚠️ *સમસ્યા / Category:*
    🇬🇺 ${categoryGu}
    🇬🇧 ${categoryEn}
-${complaint.description ? `📝 *વિગત / Description:* ${complaint.description}\n` : ''}📍 *સરનામું / Address:* ${complaint.address || 'Godhra, Panchmahal'}
+${complaint.description ? `📝 *વિગત / Description:* ${complaint.description}\n` : ''}📍 *સરનામું / Address:* ${complaint.address || 'Mehsana, Gujarat'}
+🗺️ *જીપીએસ / GPS:* ${complaint.location.lat.toFixed(5)}, ${complaint.location.lng.toFixed(5)}
+🌐 *ગૂગલ મેપ્સ / Map:* https://www.google.com/maps?q=${complaint.location.lat},${complaint.location.lng}
 🕒 *તારીખ / Date & Time:* ${dateStr}
 ━━━━━━━━━━━━━━━━━━━━━
 🔗 *લાઈવ સ્ટેટસ લિંક / Live Track Complaint:*
 ${trackUrl}
 
 ⚡ *SLA નિરાકરણ સમય / Resolution SLA:* 24 Hours / ૨૪ કલાક
-_નોંધ: ૨૪ કલાકમાં નિકાલ ન થવા પર ચીફ ઓફિસર/DDO કચેરીને ઓટો-એસ્કેલેટ થશે._
-_Note: If unresolved within 24h, automatically escalated to Chief Officer & DDO._`
+_નોંધ: ૨૪ કલાકમાં નિકાલ ન થવા પર ચીફ ઓફિસર/DDO મહેસાણા કચેરીને ઓટો-એસ્કેલેટ થશે._
+_Note: If unresolved within 24h, automatically escalated to Chief Officer & DDO Mehsana._`
   );
 };
 
@@ -178,7 +180,7 @@ export const WhatsAppDispatchModal: React.FC<WhatsAppDispatchModalProps> = ({
 
           <p className="text-[11px] text-[#566259] dark:text-[#9DB0A2] flex items-center gap-1">
             <MapPin className="w-3.5 h-3.5 text-[#1B7A3F]" />
-            <span className="truncate">{complaint.address || 'Godhra, Panchmahal'}</span>
+            <span className="truncate">{complaint.address || 'Mehsana, Gujarat'}</span>
           </p>
         </div>
 

@@ -3,7 +3,7 @@ import { Language, translations } from '../core/localization';
 import { StorageService } from '../services/storageService';
 import { GeoService } from '../services/simulationService';
 import { AppTheme } from '../types';
-import { Globe, Shield, Check, Navigation, Home, Moon, Sun, Monitor, HelpCircle, Sparkles } from 'lucide-react';
+import { Globe, Shield, Check, Navigation, Home, Moon, Sun, Monitor, Sparkles } from 'lucide-react';
 
 interface SettingsViewProps {
   currentWardId: string;
@@ -38,6 +38,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
     }
     setDemoDutyOver(nextState);
   };
+
   const [addressSavedMsg, setAddressSavedMsg] = useState(false);
   const [gpsDetecting, setGpsDetecting] = useState(false);
 
@@ -50,16 +51,47 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
 
   const handleGpsAutoMatch = () => {
     setGpsDetecting(true);
-    setTimeout(() => {
+
+    if (typeof navigator !== 'undefined' && navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(
+        async pos => {
+          const coords = {
+            lat: Number(pos.coords.latitude.toFixed(6)),
+            lng: Number(pos.coords.longitude.toFixed(6)),
+          };
+          const realAddr = await GeoService.reverseGeocode(coords);
+          const matchedWard = GeoService.findWardByLocation(coords);
+          setGpsDetecting(false);
+
+          if (matchedWard) {
+            onWardChange(matchedWard.id);
+          }
+          const detectedArea =
+            realAddr ||
+            (matchedWard
+              ? `${matchedWard.name}, Mehsana ${matchedWard.pinCode || '384001'}`
+              : 'Visnagar Link Road, Mehsana 384001');
+          setAddressInput(detectedArea);
+          StorageService.setCitizenAddress(detectedArea, matchedWard?.id);
+          setAddressSavedMsg(true);
+          setTimeout(() => setAddressSavedMsg(false), 3500);
+        },
+        _err => {
+          setGpsDetecting(false);
+          onWardChange('W03');
+          const fallbackAddr = 'Visnagar Link Road & Pilaji Ganj, Mehsana 384001';
+          setAddressInput(fallbackAddr);
+          StorageService.setCitizenAddress(fallbackAddr, 'W03');
+          setAddressSavedMsg(true);
+          setTimeout(() => setAddressSavedMsg(false), 3500);
+        },
+        { enableHighAccuracy: true, timeout: 8000, maximumAge: 0 }
+      );
+    } else {
       setGpsDetecting(false);
-      onWardChange('W03');
-      const detectedArea = 'Near Panchmahal District Collectorate, Godhra 389001';
-      setAddressInput(detectedArea);
-      StorageService.setCitizenAddress(detectedArea, 'W03');
-      setAddressSavedMsg(true);
-      setTimeout(() => setAddressSavedMsg(false), 3500);
-    }, 400);
+    }
   };
+
   return (
     <div id="settings" className="w-full flex-1 flex flex-col p-5 pt-8 pb-28 gap-5 max-w-lg mx-auto">
       {/* Title */}
@@ -89,7 +121,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             </h3>
           </div>
           <span className="text-[11px] font-semibold text-[#1B7A3F] dark:text-[#6DB36F] bg-[#E4F1DF] dark:bg-[#1F3A2A] px-2.5 py-0.5 rounded-full">
-            Godhra Citizen
+            Mehsana Citizen
           </span>
         </div>
 
@@ -136,7 +168,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
         </div>
       </div>
 
-      {/* 2. Theme Setting Card (Dark / Light / System) */}
+      {/* 2. Theme Setting Card */}
       <div className="bg-white dark:bg-[#16221B] p-5 rounded-[28px] border border-[#DCE5D9] dark:border-[#2A3B31] shadow-elev1 flex flex-col gap-3">
         <div className="flex items-center gap-2">
           {theme === 'dark' ? (
@@ -152,7 +184,6 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
         </div>
 
         <div className="grid grid-cols-3 gap-2 mt-1">
-          {/* Light */}
           <button
             onClick={() => onThemeChange('light')}
             className={`h-11 rounded-full text-xs font-bold flex items-center justify-center gap-1.5 transition active:scale-95 ${
@@ -166,7 +197,6 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             {theme === 'light' && <Check className="w-3.5 h-3.5 text-[#6DB36F]" />}
           </button>
 
-          {/* Dark */}
           <button
             onClick={() => onThemeChange('dark')}
             className={`h-11 rounded-full text-xs font-bold flex items-center justify-center gap-1.5 transition active:scale-95 ${
@@ -180,7 +210,6 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             {theme === 'dark' && <Check className="w-3.5 h-3.5 text-[#111A14]" />}
           </button>
 
-          {/* System */}
           <button
             onClick={() => onThemeChange('system')}
             className={`h-11 rounded-full text-xs font-bold flex items-center justify-center gap-1.5 transition active:scale-95 ${
@@ -257,30 +286,30 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
         <div className="flex items-center gap-2 text-[#1B7A3F] dark:text-[#6DB36F]">
           <Shield className="w-5 h-5" />
           <h4 className="text-xs font-bold uppercase tracking-wider">
-            {lang === 'gu' ? 'પંચમહાલ જિલ્લા વહીવટી તંત્ર' : 'District Administration Panchmahal'}
+            {lang === 'gu' ? 'મહેસાણા નગરપાલિકા અને જિલ્લા વહીવટી તંત્ર' : 'Mehsana Municipal Administration'}
           </h4>
         </div>
         <p className="text-xs text-[#14201A] dark:text-[#EAF2E6] leading-relaxed">
           {lang === 'gu'
-            ? 'સ્વચ્છતા સાથી એ ગોધરા નગરપાલિકા અને જિલ્લા પંચાયતનું સત્તાવાર પ્લેટફોર્મ છે. તમામ ફરિયાદો ૨૪-૪૮ કલાકના SLA હેઠળ મોનિટર થાય છે.'
-            : 'Official civic platform for Godhra Nagarpalika and District Panchayat. All tickets are bound by a 24-48 hour resolution SLA.'}
+            ? 'સ્વચ્છતા સાથી એ મહેસાણા નગરપાલિકા અને જિલ્લા પંચાયતનું સત્તાવાર પ્લેટફોર્મ છે. તમામ ફરિયાદો ૨૪-૪૮ કલાકના SLA હેઠળ મોનિટર થાય છે.'
+            : 'Official civic platform for Mehsana Nagarpalika and District Administration. All tickets are bound by a 24-48 hour resolution SLA.'}
         </p>
       </div>
 
-      {/* 6. Demo Environment & Cloud Sync Status (Transparency for Hackathon Jury) */}
+      {/* 6. Demo Environment & Cloud Sync Status */}
       <div className="bg-[#F3F6F2] dark:bg-[#1A261F] p-4 rounded-[24px] border border-[#DCE5D9] dark:border-[#2A3B31] flex flex-col gap-2">
         <div className="flex items-center justify-between">
           <span className="text-[10px] font-bold uppercase tracking-wider text-[#566259] dark:text-[#9DB0A2]">
             {lang === 'gu' ? 'ડેમો સ્થિતિ અને ક્લાઉડ કનેક્શન' : 'Demo Mode & Cloud Sync Status'}
           </span>
           <span className="text-[10px] font-mono font-bold bg-[#E4F1DF] dark:bg-[#1F3A2A] text-[#1B7A3F] dark:text-[#6DB36F] px-2 py-0.5 rounded-full">
-            safai-saathi-panchmahal
+            safai-saathi-mehsana
           </span>
         </div>
         <p className="text-[11px] text-[#566259] dark:text-[#9DB0A2] leading-relaxed">
           {lang === 'gu'
-            ? 'લાઇવ GPS, કેમેરા વૉટરમાર્ક અને ઑફલાઇન સંગ્રહ ઉપકરણ પર કાર્યરત છે. મૂલ્યાંકન સરળતા માટે OTP (123456) અને વાન માર્ગ સિમ્યુલેટેડ છે.'
-            : 'Live GPS, camera watermarks, and offline storage run on-device. Evaluation OTP (123456) and van routes are simulated for reproducible hackathon judging.'}
+            ? 'લાઇવ GPS, કેમેરા વૉટરમાર્ક અને ઑફલાઇન સંગ્રહ ઉપકરણ પર કાર્યરત છે. મૂલ્યાંકન સરળતા માટે OTP (123456) અને મહેસાણા વાન માર્ગ સિમ્યુલેટેડ છે.'
+            : 'Live GPS, camera watermarks, and offline storage run on-device. Evaluation OTP (123456) and Mehsana van routes are synchronized via mehsana_mock_data.json.'}
         </p>
       </div>
 
@@ -304,8 +333,8 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
         </div>
         <p className="text-[11px] text-[#566259] dark:text-[#9DB0A2] leading-relaxed">
           {lang === 'gu'
-            ? 'નિયમ મુજબ, જ્યાં સુધી વાનની ડ્યૂટી પૂર્ણ ન થાય ત્યાં સુધી કચરો આપ્યો કે નહીં તે પૂછવામાં આવતું નથી.'
-            : 'Per civic protocol, citizens are never prompted if they gave waste until the van has officially concluded its duty in this ward.'}
+            ? 'નિયમ મુજબ, વાન તમારા વિસ્તારમાંથી પસાર થાય અથવા ડ્યૂટી પૂર્ણ થાય ત્યારે કચરા કલેક્શનની પુષ્ટિ પૂછવામાં આવે છે.'
+            : 'Per civic protocol, citizens are prompted to confirm waste collection once the van passes their zone or concludes duty.'}
         </p>
         <button
           onClick={toggleDemoDuty}
@@ -316,8 +345,8 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
           }`}
         >
           {demoDutyOver
-            ? (lang === 'gu' ? '🔄 ડ્યૂટી ફરીથી ચાલુ કરો (પૂછપરછ છુપાવો)' : '🔄 Reset Van to Active Duty (Hide Prompt)')
-            : (lang === 'gu' ? '⚡ વાનની ડ્યૂટી સંપન્ન સિમ્યુલેટ કરો' : '⚡ Simulate Van Duty Completed (Show Prompt)')}
+            ? (lang === 'gu' ? '🔄 ડ્યૂટી ફરીથી ચાલુ કરો' : '🔄 Reset Van to Active Duty')
+            : (lang === 'gu' ? '⚡ વાનની ડ્યૂટી સંપન્ન સિમ્યુલેટ કરો' : '⚡ Simulate Van Duty Completed')}
         </button>
       </div>
 
@@ -328,7 +357,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             {lang === 'gu' ? 'વેબ એપ આવૃત્તિ અને કેશ ક્લિયર' : 'Web App Version & Cache Sync'}
           </span>
           <span className="text-[10px] font-bold bg-[#E4F1DF] dark:bg-[#1F3A2A] text-[#1B7A3F] dark:text-[#6DB36F] px-2 py-0.5 rounded-full">
-            v1.3.0 Live Sync
+            v2.0.0 Mehsana Sync
           </span>
         </div>
         <p className="text-[11px] text-[#566259] dark:text-[#9DB0A2] leading-relaxed">

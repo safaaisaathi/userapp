@@ -33,7 +33,7 @@ export const CivicHabitTips: React.FC<CivicHabitTipsProps> = ({ lang }) => {
           </h3>
         </div>
         <span className="text-[10px] font-bold text-[#1B7A3F] dark:text-[#2ECC71] bg-[#E4F1DF] dark:bg-[#1B7A3F]/30 px-2 py-0.5 rounded-full">
-          Swachh Panchmahal
+          Swachh Mehsana
         </span>
       </div>
 

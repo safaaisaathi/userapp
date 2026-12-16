@@ -1,7 +1,8 @@
 /**
  * Safaai Saathi - Firebase Firestore & Auth Integration Service
- * Enables cloud synchronization of citizen sanitation tickets
- * and provides real-time integration with the Admin Web Dashboard.
+ * Enables cloud synchronization of citizen sanitation tickets,
+ * bulk waste bookings, service ratings, and extra van requests
+ * with the Municipal Admin Web Dashboard.
  */
 import { initializeApp, getApps, getApp, FirebaseApp } from 'firebase/app';
 import {
@@ -14,14 +15,20 @@ import {
   serverTimestamp,
 } from 'firebase/firestore';
 import { getAuth, signInAnonymously, onAuthStateChanged, Auth, User } from 'firebase/auth';
-import { Complaint, CitizenCollectionFeedback } from '../types';
+import {
+  Complaint,
+  CitizenCollectionFeedback,
+  BulkWasteBooking,
+  ServiceRating,
+  ExtraVanRequest,
+} from '../types';
 
 // Default Firebase Configuration (reads from Vite env or fallback to project defaults)
 const firebaseConfig = {
-  apiKey: import.meta.env.VITE_FIREBASE_API_KEY || 'AIzaSyDemo-Godhra-SafaaiSaathi2026',
-  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN || 'safai-saathi-panchmahal.firebaseapp.com',
-  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID || 'safai-saathi-panchmahal',
-  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET || 'safai-saathi-panchmahal.appspot.com',
+  apiKey: import.meta.env.VITE_FIREBASE_API_KEY || 'AIzaSyDemo-Mehsana-SafaaiSaathi2026',
+  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN || 'safai-saathi-mehsana.firebaseapp.com',
+  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID || 'safai-saathi-mehsana',
+  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET || 'safai-saathi-mehsana.appspot.com',
   messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID || '1029384756',
   appId: import.meta.env.VITE_FIREBASE_APP_ID || '1:1029384756:web:a1b2c3d4e5f6',
 };
@@ -45,37 +52,24 @@ class FirebaseService {
       this.auth = getAuth(this.app);
       this.isConfigured = true;
 
-      // Authenticate citizen anonymously to satisfy Firestore security rules (request.auth.uid)
       this.authInitPromise = signInAnonymously(this.auth)
         .then((cred) => {
           this.currentUser = cred.user;
-          console.log(`🔐 Safaai Saathi Anonymous Auth Active (UID: ${cred.user.uid.slice(0, 8)}...)`);
           return cred.user.uid;
         })
-        .catch((authErr) => {
-          console.warn('Anonymous auth fallback in offline mode:', authErr?.message || authErr);
-          return null;
-        });
+        .catch(() => null);
 
       onAuthStateChanged(this.auth, (user) => {
         this.currentUser = user;
       });
-
-      console.log('✅ Safaai Saathi Firestore Service Initialized (Ready for Admin Dashboard integration)');
     } catch (err) {
       console.warn('Firebase initialization in offline/fallback mode:', err);
       this.isConfigured = false;
     }
   }
 
-  /**
-   * Explicitly ensures the citizen has an active authenticated session before writes.
-   * Prevents race conditions where a fast ticket submission occurs before auth completes.
-   */
   public async ensureAuth(): Promise<string | null> {
-    if (this.currentUser?.uid) {
-      return this.currentUser.uid;
-    }
+    if (this.currentUser?.uid) return this.currentUser.uid;
     if (this.authInitPromise) {
       const uid = await this.authInitPromise;
       if (uid) return uid;
@@ -96,44 +90,33 @@ class FirebaseService {
     return this.currentUser?.uid || null;
   }
 
-  /**
-   * Upload or sync a complaint to Firestore collection `complaints`
-   * Ensures the ticket is accessible to the Municipal Admin Web Dashboard in real time.
-   */
   async syncComplaintToCloud(complaint: Complaint): Promise<{ success: boolean; cloudId: string }> {
     if (!this.db || !this.isConfigured) {
       return { success: false, cloudId: complaint.id };
     }
 
     try {
-      // Require verified authentication so deviceId == request.auth.uid passes firestore.rules
       const authUid = await this.ensureAuth();
-      if (!authUid) {
-        console.warn(`🔒 Anonymous auth not established; deferring cloud sync for ticket ${complaint.ticketId}`);
-        return { success: false, cloudId: complaint.id };
-      }
+      if (!authUid) return { success: false, cloudId: complaint.id };
       const docRef = doc(this.db, 'complaints', complaint.id);
-      
-      const firestorePayload = {
-        ...complaint,
-        syncStatus: 'synced',
-        deviceId: authUid,
-        serverReceivedAt: serverTimestamp(),
-        syncSource: 'citizen_pwa_client',
-      };
 
-      await setDoc(docRef, firestorePayload, { merge: true });
-      console.log(`📡 Complaint ${complaint.ticketId} successfully synced to Firestore for Admin Portal.`);
+      await setDoc(
+        docRef,
+        {
+          ...complaint,
+          syncStatus: 'synced',
+          deviceId: authUid,
+          serverReceivedAt: serverTimestamp(),
+          syncSource: 'citizen_pwa_client',
+        },
+        { merge: true }
+      );
       return { success: true, cloudId: complaint.id };
-    } catch (error) {
-      console.warn(`Firestore sync queued locally for ticket ${complaint.ticketId}:`, error);
+    } catch {
       return { success: false, cloudId: complaint.id };
     }
   }
 
-  /**
-   * Sync collection audit feedback to Firestore
-   */
   async syncFeedbackToCloud(feedback: CitizenCollectionFeedback): Promise<boolean> {
     if (!this.db || !this.isConfigured) return false;
     try {
@@ -141,21 +124,88 @@ class FirebaseService {
       if (!authUid) return false;
       const docId = `${feedback.date}_${feedback.wardId}_${authUid.slice(0, 10)}`;
       const docRef = doc(this.db, 'collectionFeedback', docId);
-      await setDoc(docRef, { 
-        ...feedback, 
-        syncStatus: 'synced', 
-        deviceId: authUid, 
-        serverReceivedAt: serverTimestamp() 
-      }, { merge: true });
+      await setDoc(
+        docRef,
+        {
+          ...feedback,
+          syncStatus: 'synced',
+          deviceId: authUid,
+          serverReceivedAt: serverTimestamp(),
+        },
+        { merge: true }
+      );
       return true;
     } catch {
       return false;
     }
   }
 
-  /**
-   * Listen to real-time status updates from the Admin Website / Ward Inspector
-   */
+  async syncBulkBookingToCloud(booking: BulkWasteBooking): Promise<boolean> {
+    if (!this.db || !this.isConfigured) return false;
+    try {
+      const authUid = await this.ensureAuth();
+      if (!authUid) return false;
+      const docRef = doc(this.db, 'bulkWasteBookings', booking.bookingId);
+      await setDoc(
+        docRef,
+        {
+          ...booking,
+          syncStatus: 'synced',
+          deviceId: authUid,
+          serverReceivedAt: serverTimestamp(),
+        },
+        { merge: true }
+      );
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  async syncServiceRatingToCloud(rating: ServiceRating): Promise<boolean> {
+    if (!this.db || !this.isConfigured) return false;
+    try {
+      const authUid = await this.ensureAuth();
+      if (!authUid) return false;
+      const docRef = doc(this.db, 'serviceRatings', rating.id);
+      await setDoc(
+        docRef,
+        {
+          ...rating,
+          syncStatus: 'synced',
+          deviceId: authUid,
+          serverReceivedAt: serverTimestamp(),
+        },
+        { merge: true }
+      );
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  async syncExtraVanRequestToCloud(request: ExtraVanRequest): Promise<boolean> {
+    if (!this.db || !this.isConfigured) return false;
+    try {
+      const authUid = await this.ensureAuth();
+      if (!authUid) return false;
+      const docRef = doc(this.db, 'extraVanRequests', request.id);
+      await setDoc(
+        docRef,
+        {
+          ...request,
+          syncStatus: 'synced',
+          requestedByDeviceId: authUid,
+          serverReceivedAt: serverTimestamp(),
+        },
+        { merge: true }
+      );
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
   listenToTicketUpdates(complaintId: string, onUpdate: (updatedComplaint: Partial<Complaint>) => void): () => void {
     if (!this.db || !this.isConfigured) {
       return () => {};
@@ -169,16 +219,11 @@ class FirebaseService {
           onUpdate(data);
         }
       });
-    } catch (err) {
-      console.warn('Real-time ticket listener error:', err);
+    } catch {
       return () => {};
     }
   }
 
-  /**
-   * Checks whether the sanitation van's duty in a specific ward has completed for today.
-   * Queries Firestore 'wardDuty' collection with fallback to client storage.
-   */
   async checkWardDutyOver(wardId: string): Promise<boolean> {
     const today = new Date().toISOString().split('T')[0];
     if (this.db && this.isConfigured) {
@@ -191,9 +236,7 @@ class FirebaseService {
             return true;
           }
         }
-      } catch {
-        // Fallback to local storage in offline mode
-      }
+      } catch {}
     }
     const data = localStorage.getItem('safai_sathi_ward_duty_over_by_date');
     if (data) {
@@ -205,21 +248,22 @@ class FirebaseService {
     return false;
   }
 
-  /**
-   * Syncs ward duty completion status to Firestore collection 'wardDuty'
-   */
   async syncWardDutyToCloud(wardId: string, isOver: boolean = true): Promise<boolean> {
     if (!this.db || !this.isConfigured) return false;
     try {
       const today = new Date().toISOString().split('T')[0];
       const docRef = doc(this.db, 'wardDuty', `${today}_${wardId}`);
-      await setDoc(docRef, {
-        wardId,
-        date: today,
-        isDutyOver: isOver,
-        status: isOver ? 'completed' : 'in_progress',
-        updatedAt: serverTimestamp(),
-      }, { merge: true });
+      await setDoc(
+        docRef,
+        {
+          wardId,
+          date: today,
+          isDutyOver: isOver,
+          status: isOver ? 'completed' : 'in_progress',
+          updatedAt: serverTimestamp(),
+        },
+        { merge: true }
+      );
       return true;
     } catch {
       return false;
