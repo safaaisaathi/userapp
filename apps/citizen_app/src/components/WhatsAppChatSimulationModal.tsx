@@ -59,7 +59,7 @@ export const WhatsAppChatSimulationModal: React.FC<WhatsAppChatSimulationModalPr
       complaint.id,
       demoCleanedPhoto,
       'Sanitation crew cleaned garbage heap and disinfected corner with lime powder.',
-      'Kishore Solanki (Ward Sanitation Worker #14)'
+      'Kishore Solanki (Beat Sanitation Worker #14)'
     );
     if (onSimulateWorkerClean) {
       onSimulateWorkerClean();
@@ -173,8 +173,8 @@ export const WhatsAppChatSimulationModal: React.FC<WhatsAppChatSimulationModalPr
               </div>
 
               <div>
-                <span className="font-bold">👨‍💼 વોર્ડ સુપરવાઇઝર: </span>
-                <span>{complaint.assignedName || 'Ward Inspector'} ({complaint.assignedPhone || '02762-222200'})</span>
+                <span className="font-bold">👨‍💼 બીટ સુપરવાઇઝર: </span>
+                <span>{complaint.assignedName || 'Beat Inspector'} ({complaint.assignedPhone || '02762-222200'})</span>
               </div>
 
               <div>

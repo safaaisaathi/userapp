@@ -303,7 +303,7 @@ export const BulkWasteBookingModal: React.FC<BulkWasteBookingModalProps> = ({
               <div className="flex flex-col gap-2.5">
                 <div>
                   <label className="block text-[11px] font-bold text-[#566259] dark:text-[#9DB0A2] uppercase mb-1">
-                    {lang === 'gu' ? 'વોર્ડ અને સ્થળ' : 'Mehsana Ward & Venue'}
+                    {lang === 'gu' ? 'બીટ અને સ્થળ' : 'Mehsana Beat & Venue'}
                   </label>
                   <select
                     value={selectedWardId}

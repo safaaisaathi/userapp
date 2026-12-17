@@ -132,11 +132,11 @@ export const TicketDispatchedModal: React.FC<TicketDispatchedModalProps> = ({
 
             <div className="p-3 rounded-2xl bg-[#F3F6F2] border border-[#DCE5D9]">
               <span className="text-[10px] font-bold text-[#566259] uppercase tracking-wider block">
-                {lang === 'gu' ? 'સોંપાયેલ અધિકારી' : 'Ward Inspector'}
+                {lang === 'gu' ? 'સોંપાયેલ અધિકારી' : 'Beat Inspector'}
               </span>
               <span className="text-xs font-bold text-[#14201A] mt-0.5 flex items-center gap-1 truncate">
                 <UserCheck className="w-3.5 h-3.5 text-[#1B7A3F] shrink-0" />
-                <span className="truncate">{complaint.assignedName || 'Ward Staff'}</span>
+                <span className="truncate">{complaint.assignedName || 'Beat Staff'}</span>
               </span>
             </div>
           </div>
@@ -191,7 +191,7 @@ export const TicketDispatchedModal: React.FC<TicketDispatchedModalProps> = ({
               </span>
               <span className="text-[11px] text-[#14201A]/80 mt-0.5 block">
                 {lang === 'gu'
-                  ? 'વોર્ડ સફાઈ કર્મચારી સ્થળ પર પહોંચી સફાઈ કરશે, ત્યારે આપને વોટ્સએપ પર ક્રોસ-ચકાસણી (Cross-Verify) ની લિંક મળશે.'
+                  ? 'બીટ સફાઈ કર્મચારી સ્થળ પર પહોંચી સફાઈ કરશે, ત્યારે આપને વોટ્સએપ પર ક્રોસ-ચકાસણી (Cross-Verify) ની લિંક મળશે.'
                   : 'When the municipal sanitation worker completes the cleanup, you will receive a photo verification link on your WhatsApp.'}
               </span>
             </div>

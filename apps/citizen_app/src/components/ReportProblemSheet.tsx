@@ -421,7 +421,7 @@ export const ReportProblemSheet: React.FC<ReportProblemSheetProps> = ({
               <ShieldCheck className="w-4 h-4 shrink-0" />
               <span>
                 {lang === 'gu'
-                  ? 'ફરિયાદ સીધી મહેસાણા નગરપાલિકા એડમિન પોર્ટલ અને વોર્ડ સ્ટાફને મોકલાશે.'
+                  ? 'ફરિયાદ સીધી મહેસાણા નગરપાલિકા એડમિન પોર્ટલ અને બીટ સ્ટાફને મોકલાશે.'
                   : 'Tickets route directly to the Mehsana Municipal Administrative Dashboard.'}
               </span>
             </div>

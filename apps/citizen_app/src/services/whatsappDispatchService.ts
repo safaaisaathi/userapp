@@ -36,7 +36,7 @@ export class WhatsAppDispatchService {
 *Official Grievance Receipt*
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 📋 *ટિકિટ નંબર / Ticket ID:* ${complaint.ticketId}
-📌 *સ્થિતિ / Status:* નોંધાયેલ / RECEIVED (Dispatched to Ward Staff)
+📌 *સ્થિતિ / Status:* નોંધાયેલ / RECEIVED (Dispatched to Beat Staff)
 
 ⚠️ *સમસ્યા / Issue Category:*
 • 🇬🇺 ${catGu}
@@ -46,8 +46,8 @@ ${complaint.description ? `📝 *વિગત / Description:* ${complaint.descri
 🌐 *ગૂગલ મેપ લિંક / Map:* https://www.google.com/maps?q=${complaint.location.lat},${complaint.location.lng}
 🕒 *તારીખ / Date & Time:* ${dateFormatted}
 
-👨‍💼 *સોંપાયેલ વોર્ડ અધિકારી / Assigned Officer:*
-• નામ / Name: ${complaint.assignedName || 'Ward Sanitation Inspector'}
+👨‍💼 *સોંપાયેલ બીટ અધિકારી / Assigned Officer:*
+• નામ / Name: ${complaint.assignedName || 'Beat Sanitation Inspector'}
 • ફોન / Phone: ${complaint.assignedPhone || '02762-222200'}
 
 ⏱️ *નિરાકરણ સમય મર્યાદા (SLA): ૨૪ કલાક / 24 Hours*

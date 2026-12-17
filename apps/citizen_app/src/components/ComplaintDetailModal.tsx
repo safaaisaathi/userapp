@@ -329,7 +329,7 @@ export const ComplaintDetailModal: React.FC<ComplaintDetailModalProps> = ({
                   <div className="bg-white/90 dark:bg-[#16221B] p-2.5 rounded-xl flex items-center justify-between">
                     <div>
                       <p className="text-xs font-bold text-[#14201A] dark:text-[#EAF2E6]">
-                        {ward.inspectorName || 'Ward Sanitation Inspector'}
+                        {ward.inspectorName || 'Beat Sanitation Inspector'}
                       </p>
                       <p className="text-[11px] font-mono text-[#566259]">{inspectorPhone}</p>
                     </div>

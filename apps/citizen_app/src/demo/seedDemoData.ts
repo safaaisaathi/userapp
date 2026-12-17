@@ -19,7 +19,7 @@ import {
 } from './demoData';
 
 const CITY_VERSION_KEY = 'safai_sathi_city_version';
-const CURRENT_CITY_VERSION = 'mehsana_v2';
+const CURRENT_CITY_VERSION = 'mehsana_beat_v3';
 
 export function seedDemoData() {
   if (typeof window === 'undefined' || !window.localStorage) {

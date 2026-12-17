@@ -182,7 +182,7 @@ export const MapShell: React.FC<MapShellProps> = ({
           <div style="background:linear-gradient(135deg,#1B7A3F 0%,#145E30 100%);color:#fff;font-size:11px;font-weight:800;padding:4px 10px;border-radius:20px;white-space:nowrap;box-shadow:0 4px 14px rgba(27,122,63,0.45);border:2px solid #fff;display:flex;align-items:center;gap:5px;cursor:pointer;">
             <span>📍</span>
             <span>${shortName}</span>
-            <span style="background:rgba(255,255,255,0.25);font-size:9px;padding:1px 6px;border-radius:10px;font-weight:700;">${lang === 'gu' ? 'તમારો વિસ્તાર' : 'Your Ward'}</span>
+            <span style="background:rgba(255,255,255,0.25);font-size:9px;padding:1px 6px;border-radius:10px;font-weight:700;">${lang === 'gu' ? 'તમારો વિસ્તાર' : 'Your Beat'}</span>
           </div>
         `
         : `
@@ -194,8 +194,8 @@ export const MapShell: React.FC<MapShellProps> = ({
       const wardLabelIcon = L.divIcon({
         className: isSelected ? 'ward-label-marker-selected' : 'ward-label-marker-dim',
         html: wardLabelHtml,
-        iconAnchor: isSelected ? [55, 16] : [35, 12],
-        iconSize: isSelected ? [110, 32] : [70, 24],
+        iconAnchor: isSelected ? [68, 16] : [35, 12],
+        iconSize: isSelected ? [140, 32] : [76, 24],
       });
 
       const marker = L.marker([w.center.lat, w.center.lng], {
@@ -388,7 +388,7 @@ export const MapShell: React.FC<MapShellProps> = ({
             <button
               onClick={onOpenSettings}
               className="w-8 h-8 rounded-full bg-white/95 backdrop-blur-md shadow-elev2 border border-[#DCE5D9] text-[#14201A] flex items-center justify-center active:scale-95 transition"
-              title="Settings & Ward Selector"
+              title="Settings & Beat Selector"
             >
               ⚙️
             </button>
